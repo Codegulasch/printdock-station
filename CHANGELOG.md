@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- **Neues Board mit Touch-Display:** ES3C40P (4 Zoll, ESP32-S3). Spule auflegen, Rest sehen, einlegen, Tags beschreiben, Spulen anlegen oder kopieren, alles direkt am Display. Helles Design wie PrintDock und PrintDock Screen, die Akzentfarbe kommt aus PrintDock. Braucht PrintDock ab 0.38.0.
+- Tara, Kalibrieren, Helligkeit, Drehung, WLAN und Zustand im Menü. Zum Einrichten zeigt das Display einen Code fürs Handy.
+- Fällt PrintDock aus, zeigt das Display weiter das Gewicht.
+- Die bisherigen Boards mit OLED bleiben unverändert.
+
 ## 0.3.1
 
 - **NFC-Leser überwacht:** Die Station prüft alle 3 Sekunden, ob der PN532 noch antwortet. Hängt er (Wackelkontakt, Störung), richtet sie ihn selbst neu ein – vorher half nur Strom aus. Ist er ganz weg, zeigt das Display „NFC-Leser antwortet nicht – Kabel prüfen“ und es wird alle 2 Sekunden neu versucht. PrintDock bekommt den Ausfall ins Protokoll.

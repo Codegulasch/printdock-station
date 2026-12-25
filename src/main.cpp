@@ -50,6 +50,12 @@ static void showLines(std::initializer_list<String> l) {
   ui::show(a, n);
 }
 
+#if defined(TOUCH_UI)
+#define NUR_TEXT if (false)  // das zeigt das Touch-Display auf eigenen Seiten
+#else
+#define NUR_TEXT
+#endif
+
 static uint32_t parseColor(const char *hex) {
   if (!hex || hex[0] != '#' || strlen(hex) < 7) return 0;
   return strtoul(hex + 1, nullptr, 16);
@@ -103,7 +109,12 @@ static void sendHello() {
   caps["nfc"] = nfc::ok();
   caps["scale"] = scale::ok();
   caps["display"] = true;
+#if defined(TOUCH_UI)
+  caps["touch"] = true;  // PrintDock schickt Ansichten (view) statt Textzeilen (show)
+  caps["led"] = false;
+#else
   caps["led"] = true;
+#endif
   caps["humidity"] = env::ok();
   if (token.length()) d["token"] = token;
   send(d);
@@ -161,8 +172,18 @@ static void onMessage(const char *payload, size_t len) {
 
   if (!strcmp(t, "pair")) {
     String code = m["code"] | "";
+#if defined(TOUCH_UI)
+    ui::code(code);
+#else
     showLines({"Koppeln", "Code " + code, "in PrintDock", "bestätigen"});
     ui::setColor(0x3B82F6);
+#endif
+#if defined(TOUCH_UI)
+  } else if (!strcmp(t, "view")) {
+    ui::sicht(payload);
+    const char *b = m["beep"] | "";
+    if (*b) ui::beep(b);
+#endif
   } else if (!strcmp(t, "welcome")) {
     String tk = m["token"] | "";
     if (tk.length() && tk != token) {
@@ -204,7 +225,7 @@ static void onMessage(const char *payload, size_t len) {
     send(r);
   } else if (!strcmp(t, "tare")) {
     scale::tare();
-    showLines({"Tara", "Waage auf 0"});
+    NUR_TEXT showLines({"Tara", "Waage auf 0"});
     sendWeight(true);
   } else if (!strcmp(t, "calibrate")) {
     float g = m["grams"] | 0.0f;
@@ -214,14 +235,18 @@ static void onMessage(const char *payload, size_t len) {
     r["ok"] = ok;
     r["grams"] = g;
     send(r);
-    if (!ok) showLines({"Kalibrieren", "fehlgeschlagen", "Gewicht aufgelegt?"});
+    NUR_TEXT if (!ok) showLines({"Kalibrieren", "fehlgeschlagen", "Gewicht aufgelegt?"});
   } else if (!strcmp(t, "blink")) {
     ui::blink();
   } else if (!strcmp(t, "ota")) {
     // Firmware-Update von einer Adresse (z. B. PrintDock oder GitHub-Release)
     String url = m["url"] | "";
     if (url.startsWith("http://")) {
+#if defined(TOUCH_UI)
+      ui::hinweis("Update wird geladen", "Bitte nicht ausschalten. Die Station startet danach neu.");
+#else
       showLines({"Update", "wird geladen …"});
+#endif
       ui::loop();
       WiFiClient c;
       httpUpdate.rebootOnUpdate(true);
@@ -240,7 +265,7 @@ static void onWs(WStype_t type, uint8_t *payload, size_t len) {
       sendHello();
       break;
     case WStype_DISCONNECTED:
-      if (wsUp) showLines({"PrintDock", "nicht erreichbar", pdHost + ":" + String(pdPort)});
+      NUR_TEXT if (wsUp) showLines({"PrintDock", "nicht erreichbar", pdHost + ":" + String(pdPort)});
       wsUp = false;
       linked = false;
       break;
@@ -262,7 +287,11 @@ static void setupWifi(bool forcePortal) {
   wm.setTitle("PrintDock Station");
   wm.setConfigPortalTimeout(300);
   wm.setSaveParamsCallback([&]() { prefs.putString("address", addr.getValue()); });
+#if defined(TOUCH_UI)
+  wm.setAPCallback([](WiFiManager *) { ui::netz(AP_NAME); });
+#else
   wm.setAPCallback([](WiFiManager *) { showLines({"Einrichten", "WLAN verbinden:", AP_NAME, "192.168.4.1"}); ui::loop(); });
+#endif
   bool ok = forcePortal ? wm.startConfigPortal(AP_NAME) : wm.autoConnect(AP_NAME);
   if (strlen(addr.getValue())) prefs.putString("address", addr.getValue());
   if (!ok) ESP.restart();
@@ -317,6 +346,13 @@ void setup() {
   ui::loop();
   delay(nfc::ok() ? 300 : 1500);
 
+#if defined(TOUCH_UI)
+  if (prefs.getBool("portal", false)) {  // im Menü „WLAN neu einrichten“ gewählt
+    prefs.remove("portal");
+    reset = true;
+  }
+  ui::start("verbindet sich mit dem WLAN");
+#endif
   setupWifi(reset || prefs.getString("address", "").isEmpty());
 #if defined(ESP8266)
   WiFi.setSleepMode(WIFI_NONE_SLEEP);
@@ -326,7 +362,12 @@ void setup() {
   MDNS.begin(("printdock-station-" + deviceId.substring(6)).c_str());
   parseAddress(prefs.getString("address", ""));
   token = prefs.getString("token", "");
+#if defined(TOUCH_UI)
+  ui::adresse(pdHost + ":" + String(pdPort));
+  ui::start("sucht PrintDock unter " + pdHost + ":" + String(pdPort));
+#else
   showLines({"Verbinde …", pdHost + ":" + String(pdPort)});
+#endif
 
   ws.begin(resolveHost(pdHost), pdPort, WS_PATH);
   ws.onEvent(onWs);
@@ -347,7 +388,7 @@ static void handleButton() {
   } else if (pressed && down && !longSent && millis() - since > 1500) {
     longSent = true;
     scale::tare();  // lang drücken = Tara (auch ohne Verbindung)
-    showLines({"Tara", "Waage auf 0"});
+    NUR_TEXT showLines({"Tara", "Waage auf 0"});
     ui::beep("ok");
     sendButton("long");
     sendWeight(true);
@@ -365,7 +406,7 @@ static void handleNfcChange() {
     showLines({"NFC-Leser", "antwortet nicht", "Kabel prüfen"});
     ui::beep("warn");
   } else if (!linked) {
-    showLines({"NFC-Leser", c == 2 ? "neu gestartet" : "bereit"});
+    NUR_TEXT showLines({"NFC-Leser", c == 2 ? "neu gestartet" : "bereit"});
   }
   if (!linked) return;
   JsonDocument d;
@@ -377,12 +418,43 @@ static void handleNfcChange() {
   if (c == 1) sendHello();
 }
 
+#if defined(TOUCH_UI)
+/** Knöpfe vom Display: mit „_“ davor macht sie die Station selbst, den Rest entscheidet PrintDock */
+static void handleTouch() {
+  String j;
+  while (ui::tat(j)) {
+    JsonDocument d;
+    if (deserializeJson(d, j)) continue;
+    const char *was = d["do"] | "";
+    ui::beep("ok");
+    if (!strcmp(was, "_tara")) {
+      scale::tare();
+      sendWeight(true);
+    } else if (!strcmp(was, "_kal")) {
+      ui::kalibriert(scale::calibrate(d["g"] | 0.0f));
+      sendWeight(true);
+    } else if (!strcmp(was, "_netz")) {
+      prefs.putBool("portal", true);
+      ESP.restart();
+    } else if (!strcmp(was, "_neustart")) {
+      ESP.restart();
+    } else {
+      d["t"] = "act";
+      send(d);
+    }
+  }
+}
+#endif
+
 void loop() {
 #if defined(ESP8266)
   MDNS.update();
 #endif
   ws.loop();
   handleButton();
+#if defined(TOUCH_UI)
+  handleTouch();
+#endif
 
   if (millis() - lastNfcPoll > NFC_POLL_MS) {
     lastNfcPoll = millis();
@@ -391,7 +463,7 @@ void loop() {
     if (tagChanged) {
       if (tag.present) {
         ui::beep("ok");
-        showLines({"Tag erkannt", tag.uidHex});
+        NUR_TEXT showLines({"Tag erkannt", tag.uidHex});
         if (linked) sendTag();
       } else if (linked) {
         JsonDocument d;

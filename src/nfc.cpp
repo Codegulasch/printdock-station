@@ -44,7 +44,9 @@ namespace nfc {
 // Einmal einrichten: Bus, Aufwecken, Firmware abfragen, SAM-Konfiguration
 static bool init() {
 #if defined(PN532_I2C)
+#if defined(ESP8266)
   Wire.setClockStretchLimit(150000);  // PN532 hält den Takt beim Antworten an
+#endif
 #else
   SPI.begin(PIN_PN532_SCK, PIN_PN532_MISO, PIN_PN532_MOSI, PIN_PN532_SS);
 #endif

@@ -6,7 +6,9 @@
 #define FW_VERSION "dev"
 #endif
 #ifndef BOARD_NAME
-#if defined(ARDUINO_D1_MINI32)
+#if defined(TOUCH_UI)
+#define BOARD_NAME "ES3C40P"
+#elif defined(ARDUINO_D1_MINI32)
 #define BOARD_NAME "D1 Mini ESP32"
 #elif defined(ARDUINO_ESP32_DEV)
 #define BOARD_NAME "ESP32-WROOM DevKit"
@@ -29,6 +31,26 @@
 #define LED_COUNT 1
 #define PIN_BUTTON 0       // D3 (Flash-Taste am Board; beim Einschalten NICHT halten – siehe docs/wiring.md)
 #define PIN_BUZZER 15      // D8 (optional)
+#elif defined(TOUCH_UI)
+// ---- Display ES3C40P (4 Zoll, ESP32-S3): Pins laut Hersteller (lcdwiki.com, ES3C40P)
+#define PIN_TFT_CS 10
+#define PIN_TFT_DC 46
+#define PIN_TFT_SCK 12
+#define PIN_TFT_MOSI 11
+#define PIN_TFT_MISO 13
+#define PIN_TFT_BL 45
+#define PIN_TOUCH_RST 18
+#define PIN_AUDIO_AUS 1  // HIGH = Verstärker aus
+#define PIN_LED 42       // sitzt auf der Platine
+// I²C-Stecker: NFC-Leser (am Modul: I²C-Modus) und Feuchtesensor, gemeinsam mit dem Touch
+#define PN532_I2C 1
+#define PIN_I2C_SDA 16
+#define PIN_I2C_SCL 15
+// Stecker mit den freien Pins: Waage, Rest frei
+#define PIN_HX711_DOUT 21
+#define PIN_HX711_SCK 14
+#define PIN_BUZZER 2     // optional, passiver Summer
+#define PIN_BUTTON 0     // BOOT-Taste auf der Platine
 #else
 // PN532 über SPI (am Modul: SPI-Modus einstellen)
 #define PIN_PN532_SCK 18

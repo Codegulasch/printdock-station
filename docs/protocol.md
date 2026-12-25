@@ -19,7 +19,7 @@ The default port is 3080. As a Home Assistant add-on, use the add-on's direct po
 
 | `t` | Fields | When |
 |---|---|---|
-| `hello` | `id` (efuse MAC, hex), `name`, `fw`, `hw`, `caps {nfc, scale, display, led, humidity}`, `token?` | after connecting |
+| `hello` | `id` (efuse MAC, hex), `name`, `fw`, `hw`, `caps {nfc, scale, display, led, humidity, touch}`, `token?` | after connecting |
 | `tag` | `uid` (hex), `kind` (`ntag` \| `mifare_classic`), `pages?` (hex, from page 0) | tag placed (once per tag) |
 | `tag_gone` | – | tag removed |
 | `weight` | `g` (number), `stable` (bool) | on change (at most every 300 ms) and every 5 s |
@@ -27,6 +27,7 @@ The default port is 3080. As a Home Assistant add-on, use the add-on's direct po
 | `written` | `job`, `ok`, `uid`, `error?`, `pages?` (read back after writing) | after a `write` |
 | `calibrated` | `ok`, `grams` | after `calibrate` |
 | `env` | `h` (% RH), `temp?` (°C), `sensor` | every 30 s if a humidity sensor is fitted (`caps.humidity`) |
+| `act` | `do`, … | button on the touch display (`caps.touch`), see below |
 | `log` | `msg` | optional diagnostics |
 
 `pages` covers pages 0–3 (UID, lock bits, Capability Container) and as much user memory as needed. That means up to the end of the NDEF TLV, or pages 4–31 for an Anycubic ACE block.
@@ -39,6 +40,7 @@ The default port is 3080. As a Home Assistant add-on, use the add-on's direct po
 | `welcome` | `id`, `name`, `token` | paired / reconnected |
 | `pair_rejected`, `forget` | – | drop the token |
 | `show` | `lines` (up to 4 strings, UTF-8), `color` (`#RRGGBB` \| null), `beep` (`ok` \| `warn` \| `error` \| null) | display text, LED colour, sound |
+| `view` | `v`, `accent`, `beep`, … | screen for touch displays, sent instead of `show` |
 | `write` | `job`, `uid`, `start` (page), `data` (hex) | write pages to the tag with that UID; reply `written` |
 | `tare` | – | zero the scale |
 | `calibrate` | `grams` | set the scale factor from a known weight (tare first) |
@@ -47,6 +49,26 @@ The default port is 3080. As a Home Assistant add-on, use the add-on's direct po
 | `reboot` | – | restart |
 
 The firmware refuses to write below page 4 or past the user memory that the Capability Container announces. Lock and config pages are never touched.
+
+## Touch displays
+
+A station that sends `caps.touch: true` never gets `show`. PrintDock sends `view` messages with structured data and the station draws them; `accent` is the accent colour set in PrintDock. Buttons come back as `act`.
+
+| `v` | Data |
+|---|---|
+| `idle` | `name`, `printer`, `last` (spool) |
+| `spool` | `s` (spool), `status` |
+| `blank` | `kind` (`blank` \| `data` \| `unknown`), `data?`, `last?` |
+| `pick` | `list` (up to 40 spools without a tag), `total` |
+| `new` | `materials`, `brands`, `colors [{c, hex}]` |
+| `write` | `s`, `step` (0 = waiting for a tag, 1 = writing), `isNew` |
+| `written`, `placed`, `copy` | `s`, plus `title` or `printer`, `slot` |
+| `place` | `s`, `left` (seconds) |
+| `error`, `note` | `title`, `text` |
+
+A spool is `{id, nr, m, c, hex, brand, g, net, len, tare, at}` (material, colour name, colour, remaining and net grams, length in metres, empty spool weight, location).
+
+`act.do`: `back`, `place`, `store`, `write`, `copy`, `pick`, `choose {id}`, `like` (new spool like the last one), `fromtag`, `new`, `create {m, c, hex, brand}`.
 
 ## Typical flow
 

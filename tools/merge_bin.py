@@ -18,7 +18,8 @@ def merge(source, target, env):
     args = [
         '"%s"' % env.subst("$PYTHONEXE"), '"%s"' % esptool,
         "--chip", board.get("build.mcu", "esp32"), "merge_bin", "-o", '"%s"' % out,
-        "--flash_mode", board.get("build.flash_mode", "dio"),
+        # wie PlatformIO selbst: im Kopf steht dio, auf qio schaltet erst der Bootloader um
+        "--flash_mode", {"qio": "dio", "qout": "dio"}.get(board.get("build.flash_mode", "dio"), board.get("build.flash_mode", "dio")),
         "--flash_size", board.get("upload.flash_size", "4MB"),
     ]
     for addr, path in env.get("FLASH_EXTRA_IMAGES", []):

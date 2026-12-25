@@ -1,3 +1,4 @@
+#if !defined(TOUCH_UI)  // Touch-Display: touch/geraet.cpp
 #include "ui.h"
 
 #include <Adafruit_NeoPixel.h>
@@ -155,3 +156,4 @@ void loop() {
 }
 
 }  // namespace ui
+#endif

@@ -94,6 +94,7 @@ bool begin() {
     delay(5);
     if (readSht3x(a, h, t)) { kind = SHT3X; addr = a; return true; }
   }
+#if !defined(TOUCH_UI)  // Adresse 0x38 gehört dort dem Touch
   if (present(0x38)) {
     // AHT20 initialisieren (AHT10 ignoriert das)
     const uint8_t init[] = {0xBE, 0x08, 0x00};
@@ -101,6 +102,7 @@ bool begin() {
     delay(20);
     if (readAht(h, t)) { kind = AHTX0; addr = 0x38; return true; }
   }
+#endif
   if (present(0x40) && readHtu(h, t)) { kind = HTU21; addr = 0x40; return true; }
   kind = NONE;
   return false;

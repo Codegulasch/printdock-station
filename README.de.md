@@ -57,6 +57,7 @@ Gehäuse und Waagen-Aufbau (Teller, Halterung der Wägezelle) sind noch in Arbei
    | `esp32dev` | ESP32 DevKit (38 Pin) |
    | `d1_mini32` | D1 Mini ESP32 |
    | `d1_mini` | D1 Mini ESP8266 |
+   | `es3c40p` | 4-Zoll-Touch-Display ES3C40P (ESP32-S3), braucht PrintDock 0.38.0 |
 
 2. Board per USB anschließen und **https://web.esphome.io** in Chrome oder Edge öffnen.
 3. *Connect* → Port wählen → *Install* → die heruntergeladene `.factory.bin` wählen → *Install*.

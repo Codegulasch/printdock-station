@@ -13,4 +13,15 @@ void setWeight(bool on, float grams, bool stable);
 void setEnv(bool on, float humidity);
 void blink();
 void loop();
+#if defined(TOUCH_UI)
+// Nur Touch-Display (touch/geraet.cpp)
+void sicht(const char *json);       // Ansicht von PrintDock, unverändert weitergereicht
+void code(const String &c);         // Kopplungscode
+void netz(const char *name);        // eigenes WLAN zum Einrichten ist offen
+void start(const String &text);     // Startbild mit einer Zeile
+void hinweis(const String &titel, const String &text);
+void kalibriert(bool ok);
+void adresse(const String &a);
+bool tat(String &json);             // gedrückter Knopf, false = keiner
+#endif
 }  // namespace ui

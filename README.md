@@ -57,6 +57,7 @@ The case and the scale build (platform, load-cell mount) are still in the works 
    | `esp32dev` | ESP32 DevKit (38 pin) |
    | `d1_mini32` | D1 Mini ESP32 |
    | `d1_mini` | D1 Mini ESP8266 |
+   | `es3c40p` | 4″ touch display ES3C40P (ESP32-S3), needs PrintDock 0.38.0 |
 
 2. Connect the board via USB and open **https://web.esphome.io** in Chrome or Edge.
 3. *Connect* → choose the port → *Install* → choose the downloaded `.factory.bin` → *Install*.

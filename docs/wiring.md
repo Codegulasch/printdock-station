@@ -41,6 +41,32 @@ Gleiche GPIOs für **ESP32-WROOM-32 DevKit** (30/38 Pin) und **D1 Mini ESP32** (
 | **Feuchtesensor** | SDA / SCL | 21 / 22 (parallel zum OLED) |
 | | VCC / GND | 3V3 / GND |
 
+### Touch-Display ES3C40P (Station 2)
+
+![Vier Seiten des Touch-Displays](img/touch-display.png)
+
+Das 4-Zoll-Modul von LCDWIKI bringt ESP32-S3, Display, Touch und USB-C schon mit. Dazu kommen nur NFC-Leser und Waage, beides mit 3,3 V. **PN532 auf I²C stellen** (Schalter 1 ON, Schalter 2 OFF).
+
+| Modul | Pin am Modul | ES3C40P |
+|---|---|---|
+| **PN532** (I²C) | SDA | I²C-Stecker, SDA (IO16) |
+| | SCL | I²C-Stecker, SCL (IO15) |
+| | VCC / GND | I²C-Stecker, 3V3 / GND |
+| **HX711** | DT / DOUT | IO-Stecker, IO21 |
+| | SCK | IO-Stecker, IO14 |
+| | VCC / GND | 3V3 / GND vom I²C-Stecker abzweigen |
+| **Feuchtesensor** (optional) | SDA / SCL | parallel zum PN532; SHT31, SHT40 oder HTU21D |
+| **Summer** (optional) | + | IO-Stecker, IO2 (− an GND) |
+
+- Beide Stecker sind 4-polig mit 1,25 mm Raster. Der IO-Stecker führt nur IO21, IO14, IO3 und IO2, **keinen Strom**. Darum holt sich der HX711 3V3 und GND vom I²C-Stecker. Vor dem Anstecken den Aufdruck auf der Platine prüfen, fertige Kabel haben die Farben oft in anderer Reihenfolge.
+- AHT10 und AHT20 gehen hier nicht: sie haben dieselbe Adresse wie der Touch (0x38).
+- HX711 nur mit 3,3 V versorgen. Mit 5 V gibt er 5 V auf IO21, das verträgt der ESP32-S3 nicht.
+- Strom kommt über USB-C.
+
+**Flashen:** `printdock-station-es3c40p-<version>.factory.bin` in Chrome oder Edge über https://web.esphome.io aufspielen. Erscheint kein Anschluss: BOOT gedrückt halten, kurz RESET tippen, BOOT loslassen.
+
+**Erster Start:** Das Display bittet dich, auf einen Punkt zu tippen. Damit lernt es die Ausrichtung des Touch. Danach zeigt es einen Code, mit dem dein Handy ins WLAN der Station kommt. Dort trägst du dein WLAN und die Adresse von PrintDock ein. Steht das Bild auf dem Kopf: Menü → Anzeige → Bild auf den Kopf drehen.
+
 ### Plan ESP32
 
 Schaltplan (direkt verdrahtet) und Aufbau auf dem Steckbrett, beschriftet für das ESP32-DevKit mit 38 Pins. Alle vier Pläne mit Lochtabellen auf einer Seite: [wiring.html](wiring.html) (herunterladen und im Browser öffnen).
