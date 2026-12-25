@@ -1,0 +1,5 @@
+{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-25T07:59:48Z"},"title":"PrintDock Station 2","units":"metric","couldInjure":true,"risks":[],"suggest":[
+ {"title":"Try it","about":"Spule auflegen, wiegen, Tag lesen"},
+ {"title":"Build it","about":"Drucken, verdrahten, zusammenbauen"},
+ {"title":"Check stability","about":"Kippt die Waage beim Auflegen?"},
+ {"title":"Show wiring","about":"Alle Kabel zum Display"}]}

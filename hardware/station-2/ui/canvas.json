@@ -1,0 +1,165 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T09:55:00Z"
+ },
+ "title": "PrintDock Station 2 – Touch-Oberfläche",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 480,
+   "h": 320,
+   "title": "Bereit",
+   "is_interactive": true
+  },
+  "Erkannt.dc.html": {
+   "x": 560,
+   "y": 0,
+   "w": 480,
+   "h": 320,
+   "title": "Spule erkannt",
+   "is_interactive": true
+  },
+  "Einlegen.dc.html": {
+   "x": 1120,
+   "y": 0,
+   "w": 480,
+   "h": 320,
+   "title": "Jetzt einlegen",
+   "is_interactive": true
+  },
+  "Offline.dc.html": {
+   "x": 1680,
+   "y": 0,
+   "w": 480,
+   "h": 320,
+   "title": "Ohne Verbindung",
+   "is_interactive": true
+  },
+  "LeererTag.dc.html": {
+   "x": 0,
+   "y": 700,
+   "w": 480,
+   "h": 320,
+   "title": "Leerer Tag",
+   "is_interactive": true
+  },
+  "Auswahl.dc.html": {
+   "x": 560,
+   "y": 700,
+   "w": 480,
+   "h": 320,
+   "title": "Spule wählen",
+   "is_interactive": true
+  },
+  "Anlegen.dc.html": {
+   "x": 1120,
+   "y": 700,
+   "w": 480,
+   "h": 320,
+   "title": "Neue Spule",
+   "is_interactive": true
+  },
+  "Schreiben.dc.html": {
+   "x": 1680,
+   "y": 700,
+   "w": 480,
+   "h": 320,
+   "title": "Tag schreiben",
+   "is_interactive": true
+  },
+  "Fertig.dc.html": {
+   "x": 2240,
+   "y": 700,
+   "w": 480,
+   "h": 320,
+   "title": "Tag beschrieben",
+   "is_interactive": true
+  },
+  "Koppeln.dc.html": {
+   "x": 0,
+   "y": 1400,
+   "w": 480,
+   "h": 320,
+   "title": "Koppeln",
+   "is_interactive": true
+  },
+  "Menue.dc.html": {
+   "x": 560,
+   "y": 1400,
+   "w": 480,
+   "h": 320,
+   "title": "Menü",
+   "is_interactive": true
+  },
+  "Tara.dc.html": {
+   "x": 1120,
+   "y": 1400,
+   "w": 480,
+   "h": 320,
+   "title": "Tara",
+   "is_interactive": true
+  },
+  "Kalibrieren.dc.html": {
+   "x": 1680,
+   "y": 1400,
+   "w": 480,
+   "h": 320,
+   "title": "Kalibrieren",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Erkannt.dc.html",
+  "Einlegen.dc.html",
+  "Offline.dc.html",
+  "LeererTag.dc.html",
+  "Auswahl.dc.html",
+  "Anlegen.dc.html",
+  "Schreiben.dc.html",
+  "Fertig.dc.html",
+  "Koppeln.dc.html",
+  "Menue.dc.html",
+  "Tara.dc.html",
+  "Kalibrieren.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "Alltag",
+   "kind": "title1",
+   "maxW": 2160
+  },
+  "t2": {
+   "x": 0,
+   "y": 440,
+   "text": "Neue Spule",
+   "kind": "title1",
+   "maxW": 2160
+  },
+  "t3": {
+   "x": 0,
+   "y": 1140,
+   "text": "Einrichten",
+   "kind": "title1",
+   "maxW": 2160
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Kunststoffzeugs",
+   "namespace": "kunststoffzeugs",
+   "artifact": "https://claude.ai/artifact/DvPUX3Cnb4CH4tdxsttDQN",
+   "version": null,
+   "copiedAt": "2026-12-25T09:55:00Z"
+  }
+ ]
+}
