@@ -1,0 +1,13 @@
+partdown 3
+part "Wägezelle 5 kg" {
+  bought
+  designation "Wägezelle 5 kg, 80 x 12,7 x 12,7 mm (schon vorhanden)"
+  material "6061-T6"
+  color "#b9bec4"
+  // Ursprung: Unterkante an der Kabelseite. Löcher bei 5, 20, 60 und 75 mm.
+  sketch balken_plan on xz { outline = rect(80.1 mm, 12.7 mm, center: [40.05 mm, 6.35 mm]) - circle(d: 9 mm, center: [36 mm, 6.35 mm]) - circle(d: 9 mm, center: [44 mm, 6.35 mm]) }
+  balken = extrude(balken_plan, 12.7 mm, both: true)
+  m5 = hole(balken.top, at: [[5 mm, 0], [20 mm, 0]], thread: "M5")
+  m4 = hole(balken.top, at: [[60 mm, 0], [75 mm, 0]], thread: "M4")
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

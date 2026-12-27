@@ -1,0 +1,13 @@
+partdown 3
+part "Einschmelzgewinde M2" {
+  bought
+  designation "Einschmelzgewinde M2 x 4 mm, außen 3,6 mm, für 3,2-mm-Loch, z. B. ruthex RX-M2x4"
+  material "Brass"
+  color "#c9a24a"
+  // Ursprung: obere Kante, bündig mit dem Loch. Der Einsatz reicht nach unten.
+  sketch halb on xz { halb = polygon([[0.8 mm, 0], [1.8 mm, 0], [1.8 mm, -2.8 mm], [1.55 mm, -3 mm], [1.55 mm, -4 mm], [0.8 mm, -4 mm]]) }
+  einsatz = revolve(halb, axis: y)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Dieselbe Lage, gesehen von der Rückseite einer 1,6 mm dicken Platine
+  frame durch_platine = place(origin: [0, 0, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

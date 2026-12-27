@@ -1,0 +1,14 @@
+partdown 3
+part "USB-C-Flachstecker" {
+  bought
+  designation "USB-C-Flachbandkabel mit Daten (USB 2.0), 1 bis 2 m, Winkelstecker 90 Grad nach oben oder unten"
+  color "#e8e8e4"
+  mass 3 g
+  // rough: Nur der Steckerkopf neben der Display-Buchse. Dicke 2,1 mm vom Tablet-Halter abgelesen, Umriss geschätzt.
+  sketch kopf_plan on xy { kopf = rect(15 mm, 7 mm, corner: 2 mm) }
+  kopf = extrude(kopf_plan, 2.1 mm)
+  // Anfang des Flachbands, es knickt am Stecker nach unten ab
+  sketch band_plan on xy(0.6 mm) { band = rect(10 mm, 8 mm, center: [0, -6 mm]) }
+  band = extrude(band_plan, 1.2 mm)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

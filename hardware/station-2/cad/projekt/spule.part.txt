@@ -1,0 +1,20 @@
+partdown 3
+part "Filamentspule 1 kg" {
+  bought
+  designation "Beispielspule 1 kg, 200 x 65 mm (nicht im Lieferumfang)"
+  color "#e9813b"
+  mass 1250 g
+  param d = 200 mm in 195..205 mm "Durchmesser"
+  param b = 65 mm in 55..72 mm "Breite"
+  sketch halb on xz {
+    halb = polygon([[27 mm, 0], [d / 2, 0], [d / 2, 3 mm], [86 mm, 3 mm], [86 mm, b - 3 mm], [d / 2, b - 3 mm], [d / 2, b], [27 mm, b]])
+  }
+  spule = revolve(halb, axis: y)
+  sketch fenster_plan on xy(b) { fenster = spin(slot(from: [48 mm, 0], to: [72 mm, 0], width: 18 mm), count: 6) }
+  fenster_vorn = cut(fenster_plan, depth: 2.4 mm)
+  color spule.top "#3a4048"
+  color spule.bottom "#3a4048"
+  color fenster_vorn.floor "#e9813b"
+  // NTAG-Aufkleber unten auf dem hinteren Flansch
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

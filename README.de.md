@@ -9,7 +9,7 @@ Ein kleiner ESP32 mit **NFC-Leser**, **Waage** und **Display** für [PrintDock](
 <sub>Die neue Touch-Oberfläche (4 Zoll, ES3C40P), aufgenommen im Simulator. Die Varianten mit kleinem OLED zeigen dieselben Schritte als Text.</sub>
 
 > [!IMPORTANT]
-> **Öffentliche Beta.** Die Firmware läuft, die Station ist aber noch in der öffentlichen Beta. Am Hardware-Aufbau wird noch gearbeitet: Das Gehäuse zum Drucken und der Waagen-Aufbau (Teller, Halterung der Wägezelle) sind noch nicht fertig. Bis dahin baust du die Station auf einem Steckbrett oder einer Lochrasterplatine auf – Verdrahtung in [docs/wiring.md](docs/wiring.md).
+> **Öffentliche Beta.** Die Firmware läuft, die Station ist aber noch in der öffentlichen Beta. Für das Touch-Display gibt es jetzt ein [Gehäuse mit Waagen-Aufbau zum Drucken](hardware/station-2/README.md), es ist aber **noch nicht probegedruckt**. Für die Varianten mit OLED ist noch kein Gehäuse fertig, die baust du auf einem Steckbrett oder einer Lochrasterplatine auf – Verdrahtung in [docs/wiring.md](docs/wiring.md).
 >
 > Rückmeldungen, Fehler und Ideen sind sehr willkommen:
 > - zur Station: https://github.com/Codegulasch/printdock-station/issues
@@ -76,7 +76,7 @@ Materialkosten etwa 20–30 €. Komplette Stückliste mit Preisen: [docs/wiring
 
 Pin-Tabellen, Schaltplan und Steckbrett-Plan je Board (ESP32 und D1 Mini ESP8266): **[docs/wiring.md](docs/wiring.md)**. Alle vier Pläne auf einer Seite: [docs/wiring.html](docs/wiring.html) (herunterladen und im Browser öffnen).
 
-Gehäuse und Waagen-Aufbau (Teller, Halterung der Wägezelle) sind noch in Arbeit – bis dahin baust du die Station auf einem Steckbrett oder einer Lochrasterplatine auf.
+**Touch-Display:** Druckteile, Einkaufsliste und Zusammenbau in [hardware/station-2](hardware/station-2/README.md) (noch nicht probegedruckt). Für die Varianten mit OLED ist das Gehäuse noch in Arbeit.
 
 ## Firmware flashen
 

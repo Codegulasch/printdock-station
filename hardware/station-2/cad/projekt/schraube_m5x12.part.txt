@@ -1,0 +1,14 @@
+partdown 3
+part "Schraube M5 x 12" {
+  bought
+  designation "ISO 4762 M5 x 12, Zylinderkopf, Innensechskant 4 mm"
+  material "304 stainless"
+  color "#c3c7cc"
+  sketch kopf_plan on xy { kopf = circle(d: 8.5 mm) }
+  kopf = extrude(kopf_plan, 5 mm)
+  sketch schaft_plan on xy { schaft = circle(d: 5 mm) }
+  schaft = extrude(schaft_plan, 12 mm, down: true)
+  sketch sechs_plan on kopf.top { sechs = ngon(6, across: 4 mm) }
+  sechs = cut(sechs_plan, depth: 2.5 mm)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,70 @@
+partdown 3
+part "Bodenplatte" {
+  material "PETG"
+  color "#2f6f86"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param breite = 131 mm in 131..150 mm "Breite"
+  param dicke = 3 mm in 2.6..5 mm "Bodendicke"
+  param rand_hoehe = 23 mm in 18..24 mm "Höhe der Seitenwände"
+  param wand = 2.4 mm in 2..4 mm "Wandstärke"
+  param zelle_y = 25 mm in 20..30 mm "Wägezelle: Lage"
+  param zelle_z = 9 mm in 8..10 mm "Wägezelle: Unterkante"
+  param stopp_luft = 0.8 mm in 0.5..1.5 mm "Überlastschutz: Luft"
+  param fuss_d = 12.4 mm in 8..16 mm "Gummifüße: Durchmesser"
+
+  // Grundfläche, vorn stark gerundet
+  sketch grund on xy { outline = rect(breite, 207 mm, center: [0, 0.5 mm], corner: [8 mm, 8 mm, 2 mm, 2 mm]) }
+  platte = extrude(grund, dicke)
+
+  // Seitenwände zwischen Front und Rückteil
+  sketch rand_plan on platte.top { waende = repeat(rect(wand, 86.6 mm, center: [0, 22.5 mm]), at: [[-breite / 2 + wand / 2, 0], [breite / 2 - wand / 2, 0]]) }
+  rand = extrude(rand_plan, rand_hoehe - dicke)
+
+  // Sockel für die feste Seite der Wägezelle (M5-Seite, Kabel)
+  sketch sockel_plan on platte.top { outline = rect(29.5 mm, 26 mm, center: [-27.25 mm, zelle_y], corner: 3 mm) }
+  sockel = extrude(sockel_plan, zelle_z - dicke)
+  sockel_fuss = fillet(edges(platte.top, sockel, concave), 2 mm)
+
+  // Überlastschutz unter der beweglichen Seite
+  sketch stopp_plan on platte.top { outline = rect(16 mm, 16 mm, center: [31 mm, zelle_y], corner: 2 mm) }
+  stopp = extrude(stopp_plan, zelle_z - dicke - stopp_luft)
+
+  // M5 x 12 von unten in die Wägezelle, Köpfe versenkt
+  zelle_loch = hole(platte.bottom, at: [[-35 mm, -zelle_y], [-20 mm, -zelle_y]], d: 5.5 mm, counterbore_d: 10.4 mm, counterbore_depth: 5.4 mm)
+
+  // why: rechts, weil links die Kabel aus den Display-Buchsen kommen und rechts hohe Dupont-Stecker passen
+  // Vier Halter für die HX711-Platine
+  sketch hx_plan on platte.top {
+    klammer = rect(5 mm, 5 mm, center: [-17.1 mm - 0.9 mm, -10.6 mm - 0.9 mm]) - rect(5 mm, 5 mm, center: [-14.8 mm, -8.1 mm])
+    vier = klammer + mirror(klammer, across: y)
+    halter = move(vier + mirror(vier, across: x), by: [21 mm, -37 mm])
+  }
+  hx_halter = extrude(hx_plan, 5 mm)
+  sketch hx_auflage_plan on platte.top { auflage = repeat(rect(3 mm, 18 mm), at: [[21 mm - 9 mm, -37 mm], [21 mm + 9 mm, -37 mm]]) }
+  hx_auflage = extrude(hx_auflage_plan, 2 mm)
+
+  // Brücke für einen Kabelbinder: Zug am USB-C-Kabel soll hier enden und nicht an der Display-Buchse
+  sketch zug_plan on platte.top { block = rect(12 mm, 9 mm, center: [44 mm, 50 mm], corner: 1.5 mm) }
+  zugentlastung = extrude(zug_plan, 4.4 mm)
+  sketch zug_tunnel_plan on yz(30 mm) { tunnel = rect(5 mm, 2.4 mm, center: [50 mm, dicke + 1.2 mm]) }
+  zug_tunnel = cut(zug_tunnel_plan, depth: 28 mm, both: true)
+
+  // M3 x 8 Senkkopf in Front und Rückteil
+  gehaeuse_loch = hole(platte.bottom, at: [[-40 mm, 97.6 mm], [40 mm, 97.6 mm], [-breite / 2 + 5.5 mm, 26.4 mm], [breite / 2 - 5.5 mm, 26.4 mm], [-51 mm, -76 mm], [51 mm, -76 mm]], d: 3.4 mm, countersink_d: 6.6 mm)
+
+  // Mulden für vier Gummifüße
+  fuss_mulde = hole(platte.bottom, at: [[-48 mm, 82 mm], [48 mm, 82 mm], [-36 mm, -91 mm], [36 mm, -91 mm]], d: fuss_d, depth: 1 mm)
+
+  // Schallöffnungen für einen kleinen Lautsprecher (wahlweise)
+  schall = hole(platte.bottom, at: ring(center: [-24 mm, 50 mm], d: 14 mm, count: 8), d: 2.4 mm)
+
+  frame nest = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame zelle_sitz = place(origin: [-40 mm, zelle_y, zelle_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame hx_sitz = place(origin: [21 mm, -37 mm, dicke + 2 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame m3 = axis(gehaeuse_loch, at: platte.bottom)
+  frame m5 = axis(zelle_loch, at: zelle_loch[0].counterbore_floor)
+  frame fuesse = axis(fuss_mulde, at: fuss_mulde[0].floor)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,651 @@
+{
+ "title": "Build it",
+ "about": "Drucken, verdrahten und zusammenbauen",
+ "show": "build",
+ "format": "4.156",
+ "tools": [
+  "Lötkolben mit Temperaturregelung",
+  "Einschmelzspitzen M2 und M3, an den ersten 35 mm höchstens 9,5 mm dick",
+  "Lötzinn",
+  "Innensechskant 1,5 mm als Schraubendreher, Schaft mindestens 50 mm lang",
+  "Innensechskant 2 mm, 3 mm und 4 mm",
+  "Seitenschneider und Abisolierzange",
+  "Multimeter",
+  "Feile oder Entgrater",
+  "Feuerzeug oder Heißluft für Schrumpfschlauch",
+  "Küchenwaage oder bekanntes Gewicht zum Kalibrieren"
+ ],
+ "buy": [
+  {
+   "name": "{material}-Filament, weiß",
+   "parts": [
+    "front.part",
+    "rueckteil.part"
+   ],
+   "note": "Etwa {parts.mass as mass}, für: {parts}",
+   "inputs": [
+    "material = PLA or PETG or ABS"
+   ]
+  },
+  {
+   "name": "{material}-Filament, petrol",
+   "parts": [
+    "boden.part",
+    "mulde.part",
+    "rueckwand.part"
+   ],
+   "note": "Etwa {parts.mass as mass}, für: {parts}",
+   "inputs": [
+    "material = PLA or PETG or ABS"
+   ]
+  },
+  {
+   "name": "Kabel mit 1,25-mm-Stecker (JST 1.25 / MX1.25), 4-polig, offenes Ende",
+   "count": 3,
+   "note": "Zwei für die Stecker IO und I2C am Display, eins Reserve. Etwa 150 mm lang. Der UART-Stecker bleibt frei. Vorher an den Buchsen probieren."
+  },
+  {
+   "name": "Dupont-Kabel, Buchse auf Buchse, 200 mm",
+   "count": 10,
+   "note": "Acht werden gebraucht, zwei Reserve. Ein Ende abschneiden und anlöten."
+  },
+  {
+   "name": "Schrumpfschlauch, 2 bis 3 mm",
+   "note": "Etwa 0,5 m. Isoliert jede Lötstelle."
+  },
+  {
+   "name": "Doppelseitiges Schaumklebeband, 1 mm dick",
+   "count": 1,
+   "note": "Kleine Rolle oder Pad, etwa 15 x 15 mm. Hält die HX711-Platine."
+  },
+  {
+   "name": "Kabelbinder, 2,5 mm breit, 100 mm lang",
+   "count": 10,
+   "note": "Einer hält das USB-C-Band an der Brücke, die anderen bündeln Kabel."
+  },
+  {
+   "name": "NTAG215-Aufkleber, rund, 25 mm",
+   "count": 10,
+   "note": "Einer je Spule ohne eigenen Tag."
+  },
+  {
+   "name": "5-V-Netzteil mit USB",
+   "count": 1,
+   "note": "Mindestens 1 A, mit der Buchse, die zum anderen Ende des Flachkabels passt."
+  },
+  {
+   "name": "Reserve für Schrauben und Einsätze",
+   "note": "Zu den Stückzahlen je 2 bis 3 mehr nehmen: M3-Einsätze, M2-Einsätze, M3 x 8, M2 x 6, M2-Scheiben. Sie werden meist in Packungen verkauft."
+  },
+  {
+   "name": "Hinweis zum USB-C-Kabel",
+   "note": "Band höchstens 10 mm breit und 1,2 mm dick. Der Winkelstecker darf neben der Buchse höchstens 3 mm auftragen und 18 mm breit sein. Der andere Stecker muss durch 15 x 11 mm passen. Reine Ladekabel gehen nicht."
+  }
+ ],
+ "before": [
+  {
+   "title": "Front zuerst drucken",
+   "note": "Setz das Display probeweise ein, bevor du die übrigen Teile druckst. So siehst du, ob das Bild mittig im Fenster sitzt."
+  },
+  {
+   "title": "Elektronik lose testen",
+   "note": "Spiel die Firmware auf und prüf Display, NFC-Leser und Waage auf dem Tisch, bevor du etwas einbaust.\nDu brauchst printdock-station-es3c40p ab Version 0.4.0 (factory.bin, über web.esphome.io) und PrintDock ab 0.38.0.\nDiese Verdrahtung ist am fertigen Gehäuse noch nicht erprobt."
+  }
+ ],
+ "steps": [
+  {
+   "title": "Kanten und Bohrungen säubern",
+   "note": "Fäden und Grate entfernen. Die Bohrungen für die Einsätze nicht aufbohren."
+  },
+  {
+   "title": "M3-Einsätze in die Front einschmelzen",
+   "note": "Vier Stück von unten in die Säulen.\nEtwa 240 °C für PETG, an einem Probestück testen.\nEinsatz mit dem schmalen Ende aufsetzen, langsam und gerade hineinsinken lassen, bis er bündig ist oder knapp darunter liegt.\nVorsicht, Einsatz und Spitze sind heiß. Gut lüften.",
+   "moves": [
+    {
+     "on": "front",
+     "up": "-z"
+    },
+    {
+     "add": "einsatz_front_v",
+     "on": "front",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "einsatz_front_h",
+     "on": "front",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "M2-Einsätze fürs Display einschmelzen",
+   "note": "Vier Stück von innen in die Auflagen hinter dem Fenster.\nDie zwei oberen erreichst du durch die runden Öffnungen in der Rückwand der Front.\nNur bis bündig: Darunter liegt die Sichtseite. Etwas kühler arbeiten und nicht drücken.",
+   "moves": [
+    {
+     "add": "einsatz_display",
+     "on": "front",
+     "from": [
+      0,
+      0.4617,
+      -0.887
+     ],
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "M3-Einsätze ins Rückteil einschmelzen",
+   "note": "Zwei von unten, drei von hinten in die Säulen, zwei in die Stützen im Turm.\nIm Turm nur bis bündig, dahinter ist die Wand dünn.",
+   "moves": [
+    {
+     "on": "rueckteil",
+     "up": "+y"
+    },
+    {
+     "add": "einsatz_rueck",
+     "on": "rueckteil",
+     "from": "-z",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "einsatz_wand",
+     "on": "rueckteil",
+     "from": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    },
+    {
+     "add": "einsatz_leser",
+     "on": "rueckteil",
+     "from": "+y",
+     "by": "press",
+     "with": "soldering_iron"
+    }
+   ]
+  },
+  {
+   "title": "Einsätze abkühlen lassen und prüfen",
+   "note": "Ein paar Minuten warten. Dann in jeden Einsatz einmal eine Schraube von Hand eindrehen und wieder herausnehmen.\nÜberstehenden Kunststoff abschneiden, sonst liegen Display und Leser nicht plan auf."
+  },
+  {
+   "title": "Alle Kabel ins Display stecken",
+   "note": "Je ein 4-poliges Kabel in die Stecker IO und I2C auf der Rückseite. UART bleibt frei.\nDann den flachen USB-C-Stecker einstecken. Das Band zeigt nach hinten, weg vom Glas.\nJetzt geht das leicht, im Gehäuse ist dafür kaum Platz.\nDas Kabel muss auch Daten übertragen, sonst kannst du später nicht darüber flashen.\nDie offenen Enden beschriften: Der Aufdruck an der Buchse zählt, nicht die Farbe.",
+   "moves": [
+    {
+     "on": "display",
+     "up": "-z"
+    },
+    {
+     "add": "usb_stecker",
+     "on": "display",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Display ins Frontgehäuse schrauben",
+   "note": "Front mit der Schräge nach unten auf ein weiches Tuch legen.\nDisplay mit eingesteckten Kabeln einlegen, USB-C-Stecker in die Tasche der Seitenwand.\nVier M2 x 6 mit je einer Unterlegscheibe eindrehen. An die zwei oberen kommst du durch die runden Öffnungen in der Rückwand. Scheibe dafür auf die Schraube stecken und mit etwas Klebeband halten.\nBild im Fenster mittig ausrichten, dann nur leicht anziehen, sonst kann das Glas brechen.",
+   "moves": [
+    {
+     "on": "front",
+     "up": "-z"
+    },
+    {
+     "add": "display",
+     "on": "front",
+     "from": "-z",
+     "slide": [
+      0,
+      "1.11 mm",
+      "-2.13 mm"
+     ]
+    },
+    {
+     "add": "scheibe_display",
+     "on": "display",
+     "from": [
+      0,
+      0.4617,
+      -0.887
+     ]
+    },
+    {
+     "add": "m2x6_display",
+     "on": "display",
+     "from": [
+      0,
+      0.4617,
+      -0.887
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "NFC-Leser auf I²C stellen und Stifte einlöten",
+   "note": "Am roten Modul die zwei kleinen Schalter stellen: 1 auf ON, 2 auf OFF.\nDie 4er-Stiftleiste (GND, VCC, SDA, SCL) einlöten, falls sie noch fehlt. Die langen Stifte zeigen zur Bauteilseite.\nEine schon eingelötete 8er-Leiste darf bleiben.\nIm Turm kommst du danach nur noch schwer heran.",
+   "show": [
+    "nfc_leser"
+   ]
+  },
+  {
+   "title": "NFC-Leser in den Turm schrauben",
+   "note": "Glatte Seite nach vorn, Bauteile und Stifte zu dir. Die 4er-Stiftleiste liegt unten.\nZwei M3 x 6 handfest anziehen.",
+   "moves": [
+    {
+     "on": "rueckteil",
+     "up": "+y"
+    },
+    {
+     "add": "nfc_leser",
+     "on": "rueckteil",
+     "from": "+y"
+    },
+    {
+     "add": "m3x6_leser",
+     "on": "nfc_leser",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Wägezelle auf die Bodenplatte schrauben",
+   "note": "Die Kabelseite mit den größeren M5-Löchern kommt auf den großen Sockel.\nZwei M5 x 12 von unten fest anziehen.\nDas andere Ende muss frei schweben: Unter ihm bleiben {boden.stopp_luft as length} Luft.",
+   "moves": [
+    {
+     "on": "boden",
+     "up": "+z"
+    },
+    {
+     "add": "waegezelle",
+     "on": "boden",
+     "from": "+z"
+    },
+    {
+     "add": "m5x12",
+     "on": "waegezelle",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "HX711 in die Halter setzen",
+   "note": "Ein Stück Schaumklebeband auf die Unterseite, dann auf der rechten Seite zwischen die vier Halter drücken.\nDie Seite mit E+, E−, A− und A+ zeigt zur Gehäusemitte.",
+   "moves": [
+    {
+     "add": "hx711",
+     "on": "boden",
+     "from": "+z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Wägezelle an den HX711 anschließen",
+   "note": "Rot an E+, Schwarz an E−, Weiß an A−, Grün an A+.\nAufstecken, wenn die Zelle Buchsen hat, sonst anlöten.\nB− und B+ bleiben frei.\nZeigt die Waage später negative Werte, Weiß und Grün tauschen.",
+   "wires": [
+    {
+     "color": [
+      "red",
+      "black",
+      "white",
+      "green"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      "waegezelle",
+      "0 mm",
+      "0 mm",
+      "12.7 mm"
+     ],
+     "to": [
+      [
+       "hx711",
+       "14 mm",
+       "-6.35 mm",
+       "11.3 mm"
+      ],
+      [
+       "hx711",
+       "14 mm",
+       "1.27 mm",
+       "11.3 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-50 mm",
+       "10 mm",
+       "8 mm"
+      ],
+      [
+       "-30 mm",
+       "-10 mm",
+       "8 mm"
+      ],
+      [
+       "-6 mm",
+       "-30 mm",
+       "10 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kabel am I2C-Stecker verlängern",
+   "note": "An SDA (IO16) und SCL (IO15) je ein Dupont-Kabel für den NFC-Leser löten.\nAn 3V3 zwei Dupont-Kabel löten, an GND auch: je eins für den NFC-Leser und den HX711.\nNach dem Aufdruck auf der Platine gehen, nicht nach der Kabelfarbe. Jede Lötstelle mit Schrumpfschlauch isolieren."
+  },
+  {
+   "title": "NFC-Leser am Display anschließen",
+   "note": "Vom I2C-Stecker: SDA (IO16) an SDA, SCL (IO15) an SCL, 3V3 an VCC, GND an GND der 4er-Leiste.\nAm Leser nach dem Aufdruck gehen, die Reihenfolge kann je nach Modul abweichen.\nDie Stecker passen gerade auf die Stifte, hinter ihnen bleibt Platz für den Kabelbogen.",
+   "wires": [
+    {
+     "color": [
+      "yellow",
+      "blue",
+      "red",
+      "black"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "display",
+       "-12.4 mm",
+       "30.5 mm",
+       "-4 mm"
+      ],
+      [
+       "display",
+       "-16.2 mm",
+       "30.5 mm",
+       "-4 mm"
+      ]
+     ],
+     "to": [
+      [
+       "nfc_leser",
+       "-2.81 mm",
+       "-14.5 mm",
+       "10.2 mm"
+      ],
+      [
+       "nfc_leser",
+       "4.81 mm",
+       "-14.5 mm",
+       "10.2 mm"
+      ]
+     ],
+     "via": [
+      [
+       "-42 mm",
+       "-22.5 mm",
+       "8 mm"
+      ],
+      [
+       "-50 mm",
+       "25 mm",
+       "6 mm"
+      ],
+      [
+       "-18 mm",
+       "64 mm",
+       "8 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "HX711 am Display anschließen",
+   "note": "VCC und GND kommen vom I2C-Stecker (3V3 und GND).\nAm IO-Stecker je ein Dupont-Kabel löten: IO21 an DT, IO14 an SCK.\nIO3 und IO2 abschneiden und einzeln isolieren. Der IO-Stecker führt keinen Strom.\nDen HX711 nur mit 3,3 V versorgen, nie mit 5 V.",
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "display",
+       "-13.6 mm",
+       "30.5 mm",
+       "-4 mm"
+      ],
+      [
+       "display",
+       "-12.4 mm",
+       "30.5 mm",
+       "-4 mm"
+      ]
+     ],
+     "to": [
+      [
+       "hx711",
+       "-14 mm",
+       "-2.8 mm",
+       "11.3 mm"
+      ],
+      [
+       "hx711",
+       "-14 mm",
+       "4.8 mm",
+       "11.3 mm"
+      ]
+     ]
+    },
+    {
+     "color": [
+      "yellow",
+      "green"
+     ],
+     "d": "1 mm",
+     "ends": [
+      "attached",
+      "solder"
+     ],
+     "from": [
+      [
+       "display",
+       "-36.4 mm",
+       "30.5 mm",
+       "-4 mm"
+      ],
+      [
+       "display",
+       "-32.6 mm",
+       "30.5 mm",
+       "-4 mm"
+      ]
+     ],
+     "to": [
+      [
+       "hx711",
+       "-14 mm",
+       "-0.27 mm",
+       "11.3 mm"
+      ],
+      [
+       "hx711",
+       "-14 mm",
+       "2.27 mm",
+       "11.3 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Verdrahtung prüfen, dann erst Strom",
+   "note": "Mit dem Multimeter messen: Zwischen 3V3 und GND darf kein Kurzschluss sein.\nErst dann das Flachkabel mit dem Netzteil verbinden. Beim ersten Start auf den Punkt tippen, damit der Touch eingemessen wird.\nDann WLAN und PrintDock-Adresse eintragen, die Station in PrintDock koppeln und NFC-Leser und Waage prüfen.\nDanach wieder vom Netzteil trennen."
+  },
+  {
+   "title": "Rückteil und Front festschrauben",
+   "note": "Kabel flach an den Rand legen und mit Kabelbindern bündeln. Sie dürfen Wägezelle und Mulde nicht berühren.\nVor dem Aufsetzen das USB-C-Band durch die Öffnung hinten in der Front und durch das Rückteil führen.\nNichts einklemmen, dann sechs M3 x 8 Senkkopf von unten eindrehen.",
+   "moves": [
+    {
+     "add": "rueckteil",
+     "on": "boden",
+     "from": "+z"
+    },
+    {
+     "add": "front",
+     "on": "boden",
+     "from": "+z"
+    },
+    {
+     "add": "m3x8_boden",
+     "on": "boden",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "USB-C-Band nach hinten legen",
+   "note": "Das Band am hinteren Ende sanft nach hinten ziehen, bis es glatt liegt.\nDas Band rechts am HX711 vorbei flach auf den Boden legen, Bögen weit lassen und nicht scharf knicken.\nEtwas Reserve vorn lassen. An der Brücke mit einem Kabelbinder nur leicht festziehen: Der Zug soll dort enden, nicht an der Buchse.\nDas Band darf die Mulde nicht berühren.",
+   "wires": [
+    {
+     "color": [
+      "white"
+     ],
+     "d": "1.4 mm",
+     "ends": [
+      "attached",
+      "attached"
+     ],
+     "from": [
+      "usb_stecker",
+      "0 mm",
+      "-9 mm",
+      "1.2 mm"
+     ],
+     "to": [
+      "37 mm",
+      "150 mm",
+      "6.5 mm"
+     ],
+     "via": [
+      [
+       "50 mm",
+       "-36 mm",
+       "4 mm"
+      ],
+      [
+       "50 mm",
+       "-22 mm",
+       "4.6 mm"
+      ],
+      [
+       "44 mm",
+       "50 mm",
+       "8.5 mm"
+      ],
+      [
+       "37 mm",
+       "68 mm",
+       "6.8 mm"
+      ],
+      [
+       "37 mm",
+       "103 mm",
+       "6.4 mm"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rückwand anschrauben",
+   "note": "Das USB-C-Band liegt im Auslass unten, von hinten gesehen links.\nDie zwei Rippen greifen innen in den Turm.\nDrei M3 x 8 Senkkopf eindrehen.",
+   "moves": [
+    {
+     "add": "rueckwand",
+     "on": "rueckteil",
+     "from": "+y"
+    },
+    {
+     "add": "m3x8_wand",
+     "on": "rueckwand",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Gummifüße aufkleben",
+   "note": "Die vier Vertiefungen unten entfetten, dann die Füße hineindrücken.",
+   "moves": [
+    {
+     "add": "gummifuss",
+     "on": "boden",
+     "from": "-z",
+     "by": "press",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Spulenmulde auf die Wägezelle schrauben",
+   "note": "Der höhere Anschlag zeigt zum NFC-Turm.\nZwei M4 x 12 von oben eindrehen, dabei die Mulde gegenhalten und nicht darauf drücken.\nRundum muss ein Spalt bleiben, sonst wiegt sie falsch.",
+   "moves": [
+    {
+     "on": "boden",
+     "up": "+z"
+    },
+    {
+     "add": "mulde",
+     "on": "waegezelle",
+     "from": "+z"
+    },
+    {
+     "add": "m4x12",
+     "on": "mulde",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Tara, kalibrieren und Tag aufkleben",
+   "note": "Leere Mulde: im Menü Tara. Dann ein bekanntes Gewicht auflegen und kalibrieren.\nDen NTAG so auf den Flansch kleben, dass er bei aufgelegter Spule vor dem Ring am Turm liegt.",
+   "moves": [
+    {
+     "add": "spule",
+     "on": "mulde",
+     "from": "+z"
+    }
+   ]
+  }
+ ]
+}

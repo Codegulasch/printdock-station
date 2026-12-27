@@ -1,0 +1,67 @@
+partdown 3
+part "Rückteil mit NFC-Turm" {
+  material "PETG"
+  color "#f1efe9"
+  made by print(walls: 3, infill: 20)
+  or made by print(process: "SLS"), material "PA12"
+
+  param breite = 131 mm in 131..150 mm "Breite"
+  // why: hinter dem PN532 brauchen Dupont-Stecker samt Kabelbogen Platz
+  param tiefe = 35.6 mm in 34..36 mm "Tiefe ohne Rückwand"
+  param sockel_hoehe = 23 mm in 18..24 mm "Höhe des Sockels"
+  param turm_breite = 56 mm in 50..70 mm "Turm: Breite"
+  param turm_hoehe = 106 mm in 100..130 mm "Turm: Oberkante"
+  param wand = 2.4 mm in 2..4 mm "Wandstärke"
+  param usb_x = 37 mm in 34..38 mm "USB-C-Kabel: Lage"
+  param einsatz_m3_d = 4 mm in 3.8..4.4 mm "Einschmelzgewinde M3: Bohrung"
+  param leser_z = 71.5 mm in 65..80 mm "NFC-Leser: Mitte"
+
+  let vorn = 66 mm
+
+  // Umriss: flacher Sockel, aus dem der Turm herauswächst
+  let form = formula(r, is: round(rect(breite - 2 * r, sockel_hoehe + 12 mm - r, center: [0, (sockel_hoehe - 12 mm - r) / 2]) + rect(turm_breite - 2 * r, turm_hoehe - r, center: [0, (turm_hoehe - r) / 2], corner: 20 mm), 6 mm) & rect(200 mm, 200 mm, center: [0, 103 mm + r]))
+  sketch umriss on xz(-vorn) { outline = form(0 mm) }
+  koerper = extrude(umriss, tiefe, down: true)
+  vorn_fase = chamfer(edges(koerper.front), 0.8 mm)
+
+  // Hohlraum, nach hinten offen
+  sketch hohl_plan on xz(-vorn - wand) { outline = form(wand) }
+  hohl = cut(hohl_plan, depth: tiefe)
+
+  // Blöcke für die Schrauben aus der Bodenplatte
+  sketch block_plan on xz(-vorn - 1 mm) { bloecke = repeat(rect(10 mm, 12 mm, center: [0, 9 mm]), at: [[-52 mm, 0], [52 mm, 0]]) }
+  bloecke = extrude(block_plan, 17 mm, down: true)
+
+  // Säulen für die Rückwand
+  sketch saeulen_plan on xz(-vorn - 1 mm) {
+    saeule = circle(d: 8.4 mm, center: [0, turm_hoehe - 5.4 mm]) + circle(d: 8.4 mm, center: [-54 mm, 16 mm]) + circle(d: 8.4 mm, center: [54 mm, 16 mm])
+  }
+  saeulen = extrude(saeulen_plan, tiefe - 1 mm, down: true)
+  deckel_kern = hole(saeulen.back, at: [[0, turm_hoehe - 5.4 mm], [-54 mm, 16 mm], [54 mm, 16 mm]], d: einsatz_m3_d, depth: 6.5 mm)
+
+  // Zwei Stützen für den NFC-Leser, Löcher liegen über Kreuz
+  sketch leser_plan on xz(-vorn - wand + 0.4 mm) { stuetzen = repeat(circle(d: 8 mm), at: [[-12.71 mm, leser_z + 13.87 mm], [12.71 mm, leser_z - 13.87 mm]]) }
+  stuetzen = extrude(leser_plan, 3.4 mm, down: true)
+  leser_kern = hole(stuetzen.back, at: [[12.71 mm, leser_z + 13.87 mm], [-12.71 mm, leser_z - 13.87 mm]], d: einsatz_m3_d, depth: 4.7 mm)
+
+  // Kabel von der Mitte in den Turm
+  sketch kabel_plan on xz(-vorn + 1 mm) { outline = rect(44 mm, 11 mm, center: [0, 11 mm], corner: 3 mm) }
+  kabel = cut(kabel_plan, depth: wand + 2 mm)
+
+  // Durchgang rechts für das flache USB-C-Kabel, so hoch, dass auch der Stecker am anderen Ende hindurchpasst
+  sketch usb_plan on xz(-vorn + 1 mm) { outline = rect(15 mm, 11 mm, center: [usb_x, 11 mm], corner: 3 mm) }
+  usb_durchgang = cut(usb_plan, depth: wand + 2 mm)
+
+  // Zielring: hier liest die Waage den Tag
+  sketch ziel_plan on koerper.front { ringe = circle(d: 30 mm, center: [0, leser_z]) - circle(d: 27.6 mm, center: [0, leser_z]) + circle(d: 17 mm, center: [0, leser_z]) - circle(d: 14.6 mm, center: [0, leser_z]) }
+  ziel = cut(ziel_plan, depth: 0.6 mm)
+
+  // Bohrungen für M3-Einschmelzgewinde, von unten eingesetzt
+  boden_kern = hole(koerper.bottom, at: [[-51 mm, -76 mm], [51 mm, -76 mm]], d: einsatz_m3_d, depth: 6.5 mm)
+
+  frame einsatz_unten = axis(boden_kern, at: koerper.bottom)
+  frame einsatz_wand = axis(deckel_kern, at: saeulen.back)
+  frame nest = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame leser_sitz = place(origin: [0, vorn + wand + 3 mm, leser_z], z: [0, 1, 0], x: [-1, 0, 0])
+  frame print_bed = place(origin: [0, vorn, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

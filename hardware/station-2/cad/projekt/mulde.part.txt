@@ -1,0 +1,52 @@
+partdown 3
+part "Spulenmulde" {
+  material "PETG"
+  color "#2f6f86"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param breite = 131 mm in 110..150 mm "Breite"
+  param unten = 26 mm in 25..28 mm "Unterkante"
+  param oben = 50 mm in 44..54 mm "Oberkante"
+  param radius = 108 mm in 104..115 mm "Muldenradius"
+  param kufen = 40 mm in 30..48 mm "Auflage: halber Abstand"
+  param anschlag = 46 mm in 40..48 mm "Hinterer Anschlag: Oberkante"
+  param zelle_y = 25 mm in 20..30 mm "Wägezelle: Lage"
+  param zelle_oben = 21.7 mm in 20..23 mm "Wägezelle: Oberkante"
+
+  let mitte_z = 34 mm + radius
+
+  // Querschnitt: Die Spule liegt nur auf den beiden Kanten bei +/- kufen
+  sketch quer on xz(17.5 mm) {
+    block = rect(breite, oben - unten, center: [0, (oben + unten) / 2], corner: [3 mm, 3 mm, 2 mm, 2 mm])
+    kern = rect(breite - 9.6 mm, 9 mm, center: [0, unten - 2.5 mm])
+    mulde = circle(r: radius, center: [0, mitte_z])
+    tief = circle(r: radius + 3 mm, center: [0, mitte_z]) & rect(2 * kufen, 80 mm, center: [0, 60 mm])
+    outline = block + kern - mulde - tief
+  }
+  koerper = extrude(quer, 80 mm, down: true)
+
+  // Hinterer Anschlag: legt den Abstand der Spule zum NFC-Leser fest
+  sketch anschlag_plan on xz(-59.5 mm) { outline = rect(96 mm, anschlag - 29 mm, center: [0, (anschlag + 29 mm) / 2], corner: [0, 0, 6 mm, 6 mm]) }
+  stopp = extrude(anschlag_plan, 3 mm, down: true)
+
+  // why: Kanal für die Wägezelle. Die schräge Seite druckt ohne Stützen.
+  sketch kanal_plan on yz { outline = polygon([[zelle_y - 15.6 mm, 18 mm], [zelle_y - 7.6 mm, unten], [zelle_y + 7.6 mm, unten], [zelle_y + 7.6 mm, 18 mm]]) }
+  kanal = cut(kanal_plan)
+
+  // Fuß auf der beweglichen Seite der Wägezelle, füllt den Kanal aus
+  sketch fuss_plan on yz(14.5 mm) { outline = polygon([[zelle_y - 13 mm, zelle_oben], [zelle_y - 9 mm, unten + 1 mm], [zelle_y + 8 mm, unten + 1 mm], [zelle_y + 8 mm, zelle_oben]]) }
+  fuss = extrude(fuss_plan, 27 mm)
+
+  // M4 x 12 von oben, Köpfe unter der Spule versenkt
+  sketch kopf_plan on xy(80 mm) { kopf = repeat(circle(d: 8.6 mm), at: [[20 mm, zelle_y], [35 mm, zelle_y]]) }
+  kopf = cut(kopf_plan, depth: 80 mm - zelle_oben - 4.5 mm)
+  sketch m4_plan on xy { loch = repeat(circle(d: 4.5 mm), at: [[20 mm, zelle_y], [35 mm, zelle_y]]) }
+  m4_loch = cut(m4_plan)
+
+  frame nest = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m4_a = place(origin: [20 mm, zelle_y, zelle_oben + 4.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame m4_b = place(origin: [35 mm, zelle_y, zelle_oben + 4.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame spule = place(origin: [0, 59.5 mm, mitte_z - sqrt(radius * radius - kufen * kufen) + sqrt(100 mm * 100 mm - kufen * kufen)], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 62.5 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

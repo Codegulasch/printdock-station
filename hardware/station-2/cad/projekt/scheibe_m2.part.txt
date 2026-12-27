@@ -1,0 +1,11 @@
+partdown 3
+part "Unterlegscheibe M2" {
+  bought
+  designation "ISO 7089 M2, 5 x 0,3 mm"
+  material "304 stainless"
+  color "#c3c7cc"
+  sketch plan on xy { ring = circle(d: 5 mm) - circle(d: 2.2 mm) }
+  scheibe = extrude(plan, 0.3 mm)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame oben = place(origin: [0, 0, 0.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

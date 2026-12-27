@@ -7,6 +7,7 @@
 - Tara, Kalibrieren, Helligkeit, Drehung, WLAN und Zustand im Menü. Zum Einrichten zeigt das Display einen Code fürs Handy.
 - Fällt PrintDock aus, zeigt das Display weiter das Gewicht.
 - Die bisherigen Boards mit OLED bleiben unverändert.
+- Gehäuse für das Touch-Display zum Drucken mit Bauanleitung in `hardware/station-2/` (noch nicht probegedruckt).
 
 ## 0.3.1
 
