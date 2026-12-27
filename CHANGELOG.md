@@ -2,6 +2,7 @@
 
 ## 0.4.0
 
+- Am Gerät geprüft: Das Bild auf dem ES3C40P war spiegelverkehrt und steht jetzt richtig. Die Berührung wird einmal neu eingemessen.
 - **Neues Board mit Touch-Display:** ES3C40P (4 Zoll, ESP32-S3). Spule auflegen, Rest sehen, einlegen, Tags beschreiben, Spulen anlegen oder kopieren, alles direkt am Display. Helles Design wie PrintDock und PrintDock Screen, die Akzentfarbe kommt aus PrintDock. Braucht PrintDock ab 0.38.0.
 - Tara, Kalibrieren, Helligkeit, Drehung, WLAN und Zustand im Menü. Zum Einrichten zeigt das Display einen Code fürs Handy.
 - Fällt PrintDock aus, zeigt das Display weiter das Gewicht.

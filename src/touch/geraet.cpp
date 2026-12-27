@@ -42,9 +42,9 @@ static void befehl(uint8_t c, const uint8_t *d = nullptr, size_t n = 0) {
   digitalWrite(PIN_TFT_CS, HIGH);
   SPI.endTransaction();
 }
-/** Quer, Farbfolge BGR; die beiden Lagen des Herstellers (Richtung 1 und 3) */
+/** Quer, Farbfolge BGR; am Gerät geprüft: die Lagen des Herstellers (0x68/0xA8) sind spiegelverkehrt */
 static void richtung() {
-  uint8_t m = gedreht ? 0xA8 : 0x68;
+  uint8_t m = gedreht ? 0xE8 : 0x28;
   befehl(0x36, &m, 1);
 }
 static void anzeigeStart() {
@@ -111,7 +111,7 @@ static void lesen(lv_indev_t *, lv_indev_data_t *d) {
     bool sx = ty > B / 2, sy = tx > H / 2;
     if (gedreht) sx = !sx, sy = !sy;
     spiegel = sx | sy << 1;
-    merker.putUChar("spiegel", spiegel);
+    merker.putUChar("spiegel2", spiegel);
     loslassen = true;
     ob_seite("");
     return;
@@ -240,7 +240,7 @@ void begin() {
   digitalWrite(PIN_TOUCH_RST, HIGH);
   merker.begin("anzeige", false);
   gedreht = merker.getBool("gedreht", false);
-  spiegel = merker.getUChar("spiegel", 255);
+  spiegel = merker.getUChar("spiegel2", 255);
   stand.hell = constrain(merker.getUChar("hell", 3), 1, 3);
   strlcpy(stand.fassung, FW_VERSION, sizeof stand.fassung);
 #if defined(PIN_BUZZER)

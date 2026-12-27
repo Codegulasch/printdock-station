@@ -4,12 +4,42 @@
 
 A small ESP32 with an **NFC reader**, a **scale** and a **display** for [PrintDock](https://github.com/Codegulasch/printdock). Put a spool on it and PrintDock recognises it, books the remaining amount by weight, and assigns it to the slot you load it into next. On a Bambu AMS, PrintDock also sets material and colour on that slot.
 
+![PrintDock Station in motion](docs/img/live.gif)
+
+<sub>The new touch interface (4″, ES3C40P), recorded in the simulator, German interface shown. The small-OLED builds show the same steps as text.</sub>
+
 > [!IMPORTANT]
 > **Public beta.** The firmware works, but the station is still in public beta. The hardware build is still in the works: the printable case and the scale build (platform, load-cell mount) are not finished yet. Until then, build the station on a breadboard or perfboard – wiring in [docs/wiring.md](docs/wiring.md).
 >
 > Feedback, bugs and ideas are very welcome:
 > - for the station: https://github.com/Codegulasch/printdock-station/issues
 > - for PrintDock itself: https://github.com/Codegulasch/printdock/issues
+
+## Better together
+
+PrintDock, PrintDock Screen and PrintDock Station are **built to work together**: one look, one set of colours, one shared spool inventory. Each is useful on its own (Screen and Station in part), but they are at their best as a set.
+
+<table><tr>
+<td width="33%" valign="top" align="center"><a href="https://github.com/Codegulasch/printdock"><img src="https://raw.githubusercontent.com/Codegulasch/printdock/main/docs/screenshots/board.png" alt="" width="100%"></a><br><b><a href="https://github.com/Codegulasch/printdock">PrintDock</a></b></td>
+<td width="33%" valign="top" align="center"><a href="https://github.com/Codegulasch/printdock-screen"><img src="https://raw.githubusercontent.com/Codegulasch/printdock-screen/main/docs/bilder/b1-start-druck.png" alt="" width="100%"></a><br><b><a href="https://github.com/Codegulasch/printdock-screen">PrintDock Screen</a></b></td>
+<td width="33%" valign="top" align="center"><a href="https://github.com/Codegulasch/printdock-station"><img src="docs/img/erkannt.png" alt="" width="100%"></a><br><b><a href="https://github.com/Codegulasch/printdock-station">PrintDock Station</a></b> <sub>(you are here)</sub></td>
+</tr></table>
+
+- [PrintDock](https://github.com/Codegulasch/printdock) – **The hub.** All printers, orders, queue and spools.
+- [PrintDock Screen](https://github.com/Codegulasch/printdock-screen) – **At the printer.** Touch UI for the Snapmaker U1: jobs, spools and maintenance from PrintDock.
+- [PrintDock Station](https://github.com/Codegulasch/printdock-station) – **At the workbench.** Put a spool on it: identify, weigh, load.
+
+**How they connect:** the Station identifies and weighs the spool, PrintDock keeps the inventory and schedules the print, the Screen shows the job at the printer and starts it. The Station takes its accent colour from PrintDock; on the Screen you pick it on the display.
+
+## Screenshots (touch display)
+
+| Ready | Spool recognised |
+|---|---|
+| ![Ready](docs/img/ruhe.png) | ![Spool recognised](docs/img/erkannt.png) |
+| **Blank tag** | **New spool** |
+| ![Blank tag](docs/img/leerer-tag.png) | ![New spool](docs/img/neue-spule.png) |
+| **Load** | **Menu** |
+| ![Load](docs/img/einlegen.png) | ![Menu](docs/img/menue.png) |
 
 ## What it does
 
@@ -28,14 +58,14 @@ The station is deliberately thin: it reads and writes raw tag pages, weighs and 
 
 **PrintDock Sensor:** with only a humidity sensor (no NFC reader, no scale) the same firmware becomes the **PrintDock Sensor**, a wireless humidity meter for a dry box, AMS or ACE without its own measurement. It shows up in PrintDock under *Settings → Printers & filament → Humidity & drying*.
 
-**Requires PrintDock 0.21 or newer.**
+**Requires PrintDock 0.21 or newer, the touch display needs 0.38.0 or newer.**
 
 ## What you need
 
 - an ESP32 (WROOM devkit or D1 Mini ESP32) or a D1 Mini with ESP8266 (PN532 then in I²C mode)
 - a PN532 NFC reader
 - an HX711 with a 5 kg load cell
-- a 0.96″ OLED display (SSD1306, I²C)
+- a 0.96″ OLED display (SSD1306, I²C) – or the 4″ touch display ES3C40P (ESP32-S3), which is display and board in one
 - optional: a WS2812 LED (shows the spool colour), a push button, a passive buzzer, a humidity sensor (SHT31/SHT40/AHT20/HTU21D)
 - NTAG215 stickers for your own spools (NTAG213 is enough for “Link only” / “Anycubic ACE”)
 - a breadboard or perfboard and jumper wires, a USB cable or 5 V power supply

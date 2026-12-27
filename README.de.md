@@ -4,12 +4,42 @@
 
 Ein kleiner ESP32 mit **NFC-Leser**, **Waage** und **Display** für [PrintDock](https://github.com/Codegulasch/printdock). Spule auflegen – PrintDock erkennt sie, bucht die Restmenge nach Gewicht und ordnet sie dem Fach zu, in das du sie danach einlegst. Bei Bambu-AMS trägt PrintDock Material und Farbe gleich am Fach ein.
 
+![PrintDock Station in Bewegung](docs/img/live.gif)
+
+<sub>Die neue Touch-Oberfläche (4 Zoll, ES3C40P), aufgenommen im Simulator. Die Varianten mit kleinem OLED zeigen dieselben Schritte als Text.</sub>
+
 > [!IMPORTANT]
 > **Öffentliche Beta.** Die Firmware läuft, die Station ist aber noch in der öffentlichen Beta. Am Hardware-Aufbau wird noch gearbeitet: Das Gehäuse zum Drucken und der Waagen-Aufbau (Teller, Halterung der Wägezelle) sind noch nicht fertig. Bis dahin baust du die Station auf einem Steckbrett oder einer Lochrasterplatine auf – Verdrahtung in [docs/wiring.md](docs/wiring.md).
 >
 > Rückmeldungen, Fehler und Ideen sind sehr willkommen:
 > - zur Station: https://github.com/Codegulasch/printdock-station/issues
 > - zu PrintDock selbst: https://github.com/Codegulasch/printdock/issues
+
+## Zusammen am besten
+
+PrintDock, PrintDock Screen und PrintDock Station sind **aufeinander abgestimmt**: gleiche Oberfläche, gleiche Farben, ein gemeinsamer Spulenbestand. Jedes läuft für sich (Screen und Station in Teilen), am besten arbeiten alle drei zusammen.
+
+<table><tr>
+<td width="33%" valign="top" align="center"><a href="https://github.com/Codegulasch/printdock"><img src="https://raw.githubusercontent.com/Codegulasch/printdock/main/docs/screenshots/board.png" alt="" width="100%"></a><br><b><a href="https://github.com/Codegulasch/printdock">PrintDock</a></b></td>
+<td width="33%" valign="top" align="center"><a href="https://github.com/Codegulasch/printdock-screen"><img src="https://raw.githubusercontent.com/Codegulasch/printdock-screen/main/docs/bilder/b1-start-druck.png" alt="" width="100%"></a><br><b><a href="https://github.com/Codegulasch/printdock-screen">PrintDock Screen</a></b></td>
+<td width="33%" valign="top" align="center"><a href="https://github.com/Codegulasch/printdock-station"><img src="docs/img/erkannt.png" alt="" width="100%"></a><br><b><a href="https://github.com/Codegulasch/printdock-station">PrintDock Station</a></b> <sub>(du bist hier)</sub></td>
+</tr></table>
+
+- [PrintDock](https://github.com/Codegulasch/printdock) – **Die Zentrale.** Alle Drucker, Aufträge, Warteschlange und Spulen.
+- [PrintDock Screen](https://github.com/Codegulasch/printdock-screen) – **Am Drucker.** Touch-Oberfläche für den Snapmaker U1: Aufträge, Spulen und Wartung aus PrintDock.
+- [PrintDock Station](https://github.com/Codegulasch/printdock-station) – **An der Werkbank.** Spule auflegen: erkennen, wiegen, einlegen.
+
+**So greifen sie ineinander:** Die Station erkennt und wiegt die Spule, PrintDock führt den Bestand und plant den Druck, der Screen zeigt den Auftrag am Drucker und startet ihn. Die Akzentfarbe aus PrintDock übernimmt die Station; am Screen wählst du sie direkt am Display.
+
+## Bilder (Touch-Display)
+
+| Bereit | Spule erkannt |
+|---|---|
+| ![Bereit](docs/img/ruhe.png) | ![Spule erkannt](docs/img/erkannt.png) |
+| **Leerer Tag** | **Neue Spule** |
+| ![Leerer Tag](docs/img/leerer-tag.png) | ![Neue Spule](docs/img/neue-spule.png) |
+| **Einlegen** | **Menü** |
+| ![Einlegen](docs/img/einlegen.png) | ![Menü](docs/img/menue.png) |
 
 ## Was sie kann
 
@@ -28,14 +58,14 @@ Die Station selbst ist bewusst „dumm“: Sie liest und schreibt rohe Tag-Seite
 
 **PrintDock Sensor:** Nur mit Feuchtesensor (ohne NFC-Leser und Waage) wird aus derselben Firmware der **PrintDock Sensor**, ein Funk-Feuchtemesser für Trockenbox, AMS oder ACE ohne eigene Messung. Er meldet sich in PrintDock unter *Einstellungen → Drucker & Filament → Feuchte & Trocknen*.
 
-**Voraussetzung: PrintDock 0.21 oder neuer.**
+**Voraussetzung: PrintDock 0.21 oder neuer, für das Touch-Display 0.38.0 oder neuer.**
 
 ## Was du brauchst
 
 - ESP32 (WROOM-DevKit oder D1 Mini ESP32) oder D1 Mini mit ESP8266 (PN532 dann im I²C-Modus)
 - PN532-NFC-Leser
 - HX711 mit 5-kg-Wägezelle
-- 0,96″-OLED (SSD1306, I²C)
+- 0,96″-OLED (SSD1306, I²C) – oder das 4-Zoll-Touch-Display ES3C40P (ESP32-S3), das Display und Rechner in einem ist
 - optional: WS2812-LED (zeigt die Spulenfarbe), Taster, passiver Summer, Feuchtesensor (SHT31/SHT40/AHT20/HTU21D)
 - NTAG215-Sticker für eigene Spulen (NTAG213 reicht für „Nur Link“ / „Anycubic ACE“)
 - Steckbrett oder Lochrasterplatine mit Kabeln, USB-Kabel oder 5-V-Netzteil
