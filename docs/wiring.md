@@ -51,7 +51,7 @@ B− und B+ bleiben frei. Zeigt die Waage negative Werte, A+ und A− tauschen. 
 
 | Teil | Hinweis | ca. Preis |
 |---|---|---|
-| Touch-Display ES3C40P | 4 Zoll, ESP32-S3, von LCDWIKI. Die Variante ES3N40P hat keinen Touch und geht nicht | je nach Händler |
+| Touch-Display ES3C40P | 4 Zoll, ESP32-S3, von LCDWIKI. Es muss die Variante mit Touch sein | je nach Händler |
 | PN532-NFC-Modul (rot, „V3“) | liest/schreibt NTAG213/215/216, liest MIFARE Classic | 4–8 € |
 | HX711 + Wägezelle 5 kg | Balken-Wägezelle (Aluminium), 80 × 12,7 × 12,7 mm | 4–7 € |
 | 2 Kabel 1,25 mm, 4-polig | für I2C und IO. Eines liegt dem Display laut Hersteller bei | – |
