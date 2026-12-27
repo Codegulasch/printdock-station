@@ -1,5 +1,7 @@
 *English · [Deutsch](README.de.md)*
 
+**[See how PrintDock, Screen and Station work together, with a clickable demo](https://codegulasch.github.io/printdock/)** (German)
+
 # PrintDock Station
 
 A small ESP32 with an **NFC reader**, a **scale** and a **display** for [PrintDock](https://github.com/Codegulasch/printdock). Put a spool on it and PrintDock recognises it, books the remaining amount by weight, and assigns it to the slot you load it into next. On a Bambu AMS, PrintDock also sets material and colour on that slot.

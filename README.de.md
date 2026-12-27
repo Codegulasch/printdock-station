@@ -1,5 +1,7 @@
 *[English](README.md) · Deutsch*
 
+**[So arbeiten PrintDock, Screen und Station zusammen, mit Demo zum Durchtippen](https://codegulasch.github.io/printdock/)**
+
 # PrintDock Station
 
 Ein kleiner ESP32 mit **NFC-Leser**, **Waage** und **Display** für [PrintDock](https://github.com/Codegulasch/printdock). Spule auflegen – PrintDock erkennt sie, bucht die Restmenge nach Gewicht und ordnet sie dem Fach zu, in das du sie danach einlegst. Bei Bambu-AMS trägt PrintDock Material und Farbe gleich am Fach ein.
