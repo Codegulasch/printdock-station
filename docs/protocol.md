@@ -36,8 +36,8 @@ The default port is 3080. As a Home Assistant add-on, use the add-on's direct po
 
 | `t` | Fields | Meaning |
 |---|---|---|
-| `pair` | `code` | show the pairing code |
-| `welcome` | `id`, `name`, `token` | paired / reconnected |
+| `pair` | `code`, `accent` | show the pairing code |
+| `welcome` | `id`, `name`, `token`, `accent` | paired / reconnected |
 | `pair_rejected`, `forget` | – | drop the token |
 | `show` | `lines` (up to 4 strings, UTF-8), `color` (`#RRGGBB` \| null), `beep` (`ok` \| `warn` \| `error` \| null) | display text, LED colour, sound |
 | `view` | `v`, `accent`, `beep`, … | screen for touch displays, sent instead of `show` |
@@ -47,6 +47,7 @@ The default port is 3080. As a Home Assistant add-on, use the add-on's direct po
 | `blink` | – | flash LED (identify) |
 | `ota` | `url` (`http://…` firmware .bin) | firmware update |
 | `reboot` | – | restart |
+| `error` | `msg` | PrintDock could not process a message; the firmware ignores it |
 
 The firmware refuses to write below page 4 or past the user memory that the Capability Container announces. Lock and config pages are never touched.
 
@@ -58,7 +59,7 @@ A station that sends `caps.touch: true` never gets `show`. PrintDock sends `view
 |---|---|
 | `idle` | `name`, `printer`, `last` (spool) |
 | `spool` | `s` (spool), `status` |
-| `blank` | `kind` (`blank` \| `data` \| `unknown`), `data?`, `last?` |
+| `blank` | `kind` (`blank` \| `data` \| `unknown`), `writable`, `data?`, `last?` |
 | `pick` | `list` (up to 40 spools without a tag), `total` |
 | `new` | `materials`, `brands`, `colors [{c, hex}]` |
 | `write` | `s`, `step` (0 = waiting for a tag, 1 = writing), `isNew` |
@@ -72,15 +73,19 @@ A spool is `{id, nr, m, c, hex, brand, g, net, len, tare, at}` (material, colour
 
 ## Typical flow
 
+With an OLED. On a touch display, `view` replaces `show` and `act {do:"place"}` replaces the button.
+
 ```
 station                         PrintDock
   hello ───────────────────────▶
         ◀─────────────────────── welcome
         ◀─────────────────────── show ["Regal","Spule auflegen"]
-  tag {uid,pages} ─────────────▶  decode → spool S-021, arm for loading
-        ◀─────────────────────── show ["S-021 PETG","Blau · Sunlu","685 g von 1000 g","jetzt einlegen"]
+  tag {uid,pages} ─────────────▶  decode → spool S-021
+        ◀─────────────────────── show ["S-021 PETG","Blau · Sunlu","685 g von 1000 g"," "]
   weight {g:900,stable} ───────▶  remaining = 900 − tare
         ◀─────────────────────── show [... "Rest 685 g" ...]
+  button {press:short} ────────▶  arm S-021 for loading (3 minutes; a station at a printer arms by itself)
+        ◀─────────────────────── show [... "jetzt einlegen"]
   tag_gone ────────────────────▶
                                   printer reports a spool in AMS 1 · 3 → S-021 goes there,
                                   material/colour are sent to the AMS (Bambu)

@@ -1,5 +1,6 @@
 // Pinbelegung und Grundeinstellungen.
-// Gleiche GPIOs auf ESP32-WROOM DevKit und D1 Mini ESP32; D1 Mini ESP8266 eigene Belegung – siehe docs/wiring.md.
+// Touch-Display ES3C40P: docs/wiring.md. ESP32-WROOM DevKit und D1 Mini ESP32 (gleiche GPIOs) und
+// D1 Mini ESP8266 (eigene Belegung), jeweils mit OLED: docs/wiring-oled.md.
 #pragma once
 
 #ifndef FW_VERSION
@@ -29,7 +30,7 @@
 #define PIN_HX711_SCK 12   // D6
 #define PIN_LED 13         // D7
 #define LED_COUNT 1
-#define PIN_BUTTON 0       // D3 (Flash-Taste am Board; beim Einschalten NICHT halten – siehe docs/wiring.md)
+#define PIN_BUTTON 0       // D3 (Flash-Taste am Board; beim Einschalten NICHT halten – siehe docs/wiring-oled.md)
 #define PIN_BUZZER 15      // D8 (optional)
 #elif defined(TOUCH_UI)
 // ---- Display ES3C40P (4 Zoll, ESP32-S3): Pins laut Hersteller (lcdwiki.com, ES3C40P)
@@ -46,7 +47,7 @@
 #define PN532_I2C 1
 #define PIN_I2C_SDA 16
 #define PIN_I2C_SCL 15
-// Stecker mit den freien Pins: Waage, Rest frei
+// IO-Stecker (IO2, IO3, IO14, IO21, kein Strom): Waage, Rest frei
 #define PIN_HX711_DOUT 21
 #define PIN_HX711_SCK 14
 #define PIN_BUZZER 2     // optional, passiver Summer

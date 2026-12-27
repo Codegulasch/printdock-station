@@ -156,10 +156,11 @@ bool poll(TagInfo &tag) {
 
 bool readPages(const TagInfo &tag, String &hexOut) {
   if (tag.kind != "ntag") return false;
-  // Höchstens den Nutzspeicher (NTAG216: 888 Byte) – meist reicht viel weniger
-  const uint16_t userBytes = tag.capacity ? tag.capacity : 144;
+  // Höchstens den Nutzspeicher (NTAG216: 888 Byte) – meist reicht viel weniger.
+  // Die Größe steht auf dem Tag und kann beliebig sein, darum auf den Puffer begrenzen
+  const uint16_t userBytes = min<uint16_t>(tag.capacity ? tag.capacity : 144, 888);
   const uint16_t lastPage = 3 + userBytes / 4;
-  uint8_t mem[16 + 888];
+  uint8_t mem[16 + 888 + 8];  // gelesen wird in Blöcken zu 16 Byte
   uint16_t have = 0;  // gelesene Bytes ab Seite 0
   uint16_t want = 16 + 16;
   for (uint16_t page = 0; page <= lastPage && have < want; page += 4) {

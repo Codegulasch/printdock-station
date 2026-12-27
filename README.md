@@ -4,14 +4,14 @@
 
 # PrintDock Station
 
-A small ESP32 with an **NFC reader**, a **scale** and a **display** for [PrintDock](https://github.com/Codegulasch/printdock). Put a spool on it and PrintDock recognises it, books the remaining amount by weight, and assigns it to the slot you load it into next. On a Bambu AMS, PrintDock also sets material and colour on that slot.
+A **4″ touch display** with an **NFC reader** and a **scale** for [PrintDock](https://github.com/Codegulasch/printdock). Put a spool on it and PrintDock recognises it, books the remaining amount by weight, and, at the tap of a button, assigns it to the slot you load it into next. On a Bambu AMS, PrintDock also sets material and colour on that slot.
 
 ![PrintDock Station in motion](docs/img/live.gif)
 
-<sub>The new touch interface (4″, ES3C40P), recorded in the simulator, German interface shown. The small-OLED builds show the same steps as text.</sub>
+<sub>The touch interface (ES3C40P), recorded in the simulator, German interface shown. The older small-OLED builds are still supported and show the same steps as text.</sub>
 
 > [!IMPORTANT]
-> **Public beta.** The firmware works, but the station is still in public beta. The touch display now has a [printable case with scale build](hardware/station-2/README.md), but it has **not been test-printed yet** (guide in German). The OLED variants have no case yet; build those on a breadboard or perfboard – wiring in [docs/wiring.md](docs/wiring.md).
+> **Public beta.** The firmware works, but the station is still in public beta. The touch display now has a [printable case with scale build](hardware/station-2/README.md), but it has **not been test-printed yet** (guide in German). Wiring with diagram: [docs/wiring.md](docs/wiring.md).
 >
 > Feedback, bugs and ideas are very welcome:
 > - for the station: https://github.com/Codegulasch/printdock-station/issues
@@ -52,9 +52,9 @@ One workflow for spools, RFID tags and QR codes:
 | **New spool** | Put it on the station. A blank tag makes PrintDock ask which spool it is, or create the spool and write the tag. Anycubic and OpenSpool tags already carry material and colour. |
 | **Label** | Print labels in PrintDock. The QR code opens the spool on any phone. |
 | **Weigh** | A new, full spool teaches PrintDock its empty weight (gross − net). After that, every weighing gives the remaining amount. |
-| **Load** | Take the spool off and put it into a printer. Within 3 minutes PrintDock assigns it to the slot that now reports a spool. On Bambu printers (X2D, A1, …) material and colour are sent to the AMS. |
+| **Load** | Tap *Einlegen* (load; on OLED builds press the button briefly), take the spool off and put it into a printer. Within 3 minutes PrintDock assigns it to the slot that now reports a spool. A station set to stand at a printer needs no tap. On Bambu printers (X2D, A1, …) material and colour are sent to the AMS. |
 | **Print** | Usage is booked per print, as before, and synced to Spoolman if you use it. |
-| **Back to storage** | Put it on the station: current remaining amount, location becomes “storage”. |
+| **Back to storage** | Put it on the station: current remaining amount. PrintDock frees the slot as soon as the printer reports it empty. |
 
 The station is deliberately thin: it reads and writes raw tag pages, weighs and displays. Tag formats, spool lookup and slot assignment all live in PrintDock, so the firmware stays small and new formats arrive with a PrintDock update.
 
@@ -64,21 +64,33 @@ The station is deliberately thin: it reads and writes raw tag pages, weighs and 
 
 ## What you need
 
-- an ESP32 (WROOM devkit or D1 Mini ESP32) or a D1 Mini with ESP8266 (PN532 then in I²C mode)
-- a PN532 NFC reader
+- the **ES3C40P** touch display (4″, ESP32-S3), display and board in one
+- a PN532 NFC reader (red, “V3”), in I²C mode
 - an HX711 with a 5 kg load cell
-- a 0.96″ OLED display (SSD1306, I²C) – or the 4″ touch display ES3C40P (ESP32-S3), which is display and board in one
-- optional: a WS2812 LED (shows the spool colour), a push button, a passive buzzer, a humidity sensor (SHT31/SHT40/AHT20/HTU21D)
+- two 4-pin cables with 1.25 mm connectors
+- optional: a passive buzzer, a humidity sensor (SHT31/SHT40/HTU21D)
 - NTAG215 stickers for your own spools (NTAG213 is enough for “Link only” / “Anycubic ACE”)
-- a breadboard or perfboard and jumper wires, a USB cable or 5 V power supply
+- a USB-C data cable and a 5 V power supply
 
-Parts cost roughly €20–30. Full parts list with prices: [docs/wiring.md](docs/wiring.md#stückliste).
+Full parts list: [docs/wiring.md](docs/wiring.md#stückliste) (German).
+
+**Older OLED variant:** an ESP32 (WROOM devkit or D1 Mini ESP32) or D1 Mini ESP8266 with a 0.96″ OLED, optionally a WS2812 LED and a push button. Parts and diagrams: [docs/wiring-oled.md](docs/wiring-oled.md) (German).
 
 ## Wiring
 
-Pin tables, schematic and breadboard plan per board (ESP32 and D1 Mini ESP8266): **[docs/wiring.md](docs/wiring.md)**. All four plans on one page: [docs/wiring.html](docs/wiring.html) (download and open in the browser). The wiring docs are in German; the diagrams and pin tables are self-explanatory.
+![Wiring: ES3C40P with PN532 and HX711](docs/img/wiring-touch.svg)
 
-**Touch display:** printed parts, parts list and assembly in [hardware/station-2](hardware/station-2/README.md) (German, not test-printed yet). The case for the OLED variants is still in the works.
+| Module | Module pin | ES3C40P |
+|---|---|---|
+| **PN532** (I²C: switch 1 ON, 2 OFF) | SDA / SCL | I2C connector, IO16 / IO15 |
+| | VCC / GND | I2C connector, 3.3V / GND |
+| **HX711** | DT / SCK | unlabelled connector next to I2C, IO21 / IO14 |
+| | VCC / GND | 3.3V / GND, branched off the I2C connector |
+
+> [!WARNING]
+> **Do not use the UART connector.** It takes the same plug as I2C but carries **5 V** where I2C has 3.3 V.
+
+The diagram shows the back of the display, with the plug marked “Nicht verwenden” being the UART connector. Details: **[docs/wiring.md](docs/wiring.md)**. Printed parts, parts list and assembly: [hardware/station-2](hardware/station-2/README.md) (not test-printed yet). Diagrams for ESP32 and D1 Mini with OLED: [docs/wiring-oled.md](docs/wiring-oled.md). These three guides are in German.
 
 ## Flash the firmware
 
@@ -86,36 +98,37 @@ Pin tables, schematic and breadboard plan per board (ESP32 and D1 Mini ESP8266):
 
    | `<board>` | Board |
    |---|---|
-   | `esp32dev` | ESP32 DevKit (38 pin) |
-   | `d1_mini32` | D1 Mini ESP32 |
-   | `d1_mini` | D1 Mini ESP8266 |
    | `es3c40p` | 4″ touch display ES3C40P (ESP32-S3), needs PrintDock 0.38.0 |
+   | `esp32dev` | ESP32 DevKit (30/38 pin) with OLED |
+   | `d1_mini32` | D1 Mini ESP32 with OLED |
+   | `d1_mini` | D1 Mini ESP8266 with OLED |
 
 2. Connect the board via USB and open **https://web.esphome.io** in Chrome or Edge.
 3. *Connect* → choose the port → *Install* → choose the downloaded `.factory.bin` → *Install*.
 
-If the board does not show up as a port, install the USB driver for its USB chip (**CP210x** or **CH340**) and try a different cable (some are charge-only).
+If the touch display does not show up as a port: hold BOOT, tap RESET, release BOOT. ESP32 and D1 Mini boards need the driver for their USB chip (**CP210x** or **CH340**). Otherwise try a different cable, some are charge-only.
 
 Alternatively with esptool – the factory.bin goes to offset **0x0**:
 
 ```sh
-esptool.py write_flash 0x0 printdock-station-esp32dev-<version>.factory.bin
+esptool.py write_flash 0x0 printdock-station-es3c40p-<version>.factory.bin
 ```
 
 ## Set up
 
-1. **Wi-Fi:** power up the station and join the Wi-Fi network **PrintDock-Station** with a phone or laptop (no password). The setup page usually opens by itself; otherwise open **http://192.168.4.1** in the browser (on a phone, turn mobile data off briefly).
+1. **Wi-Fi:** power up the station. The touch display first asks you to tap a dot, then shows a code: scan it with your phone to join the station’s Wi-Fi. Without the code, join **PrintDock-Station** by hand (no password). The setup page usually opens by itself; otherwise open **http://192.168.4.1** in the browser (on a phone, turn mobile data off briefly).
 2. Tap *Configure WiFi*, choose your home Wi-Fi (2.4 GHz only) and enter its password.
 3. Put the PrintDock address **with port 3080** into *PrintDock-Adresse*, e.g. `192.168.1.20:3080` (with the Home Assistant add-on: the Home Assistant IP with port 3080), and tap *Save*. Step by step with troubleshooting: [docs/wiring.md](docs/wiring.md#wlan-einrichten-schritt-für-schritt).
 4. **Pair:** the display shows a six-digit code. Confirm it in PrintDock under *Settings → PrintDock Station*.
-5. **Tare** the scale with nothing on it, then **calibrate** it with a known weight.
+5. **Tare** the scale with nothing on it (*Menü* → *Tara*), then **calibrate** it with a known weight (*Menü* → *Kalibrieren*). Both also work from PrintDock.
 6. Optional: set the station to stand **at a printer** – with a fixed slot, PrintDock puts scanned spools straight into it.
 
 ## Daily use
 
 - **Place a spool** on the station: PrintDock recognises it by its tag and books the remaining amount by weight. Then load it into a printer, or leave it in storage.
-- **Button:**
-  - short press = report the spool again and book it
+- **On the touch display** you load, write tags, copy, tare and calibrate directly. Change Wi-Fi and address under *Menü* → *WLAN* → *Neu einrichten*.
+- **Button (OLED variants):**
+  - short press = weigh again and wait for loading
   - long press = tare
   - hold for 5 s at power-on = reset everything (Wi-Fi, address, pairing). On the D1 Mini ESP8266: power up first, then hold as soon as the display asks you to.
 
@@ -124,8 +137,8 @@ esptool.py write_flash 0x0 printdock-station-esp32dev-<version>.factory.bin
 All in [docs/wiring.md](docs/wiring.md) (German):
 
 - **Flashing fails** (“Chip is ESP8266”, “Flash ID: 0”, no port): [Flashen klappt nicht?](docs/wiring.md#flashen-klappt-nicht)
-- **The “PrintDock-Station” Wi-Fi keeps coming back / “PrintDock nicht erreichbar”:** wrong Wi-Fi password, 5 GHz network or wrong address/port – [WLAN einrichten](docs/wiring.md#wlan-einrichten-schritt-für-schritt)
-- **“NFC-Leser nicht gefunden” / tags are not read:** check the PN532 switches (SPI on ESP32, I²C on D1 Mini ESP8266), then power off completely – [NFC-Leser reagiert nicht?](docs/wiring.md#nfc-leser-reagiert-nicht)
+- **The “PrintDock-Station” Wi-Fi keeps coming back / “PrintDock ist nicht erreichbar”:** wrong Wi-Fi password, 5 GHz network or wrong address/port – [WLAN einrichten](docs/wiring.md#wlan-einrichten-schritt-für-schritt)
+- **“NFC-Leser nicht gefunden” / tags are not read:** check the PN532 switches (I²C on the touch display and D1 Mini ESP8266, SPI on ESP32 with OLED), then power off completely – [NFC-Leser reagiert nicht?](docs/wiring.md#nfc-leser-reagiert-nicht)
 - **The scale shows negative values:** swap A+ and A− on the HX711.
 
 ## Tag formats
@@ -144,7 +157,7 @@ Build it yourself with [PlatformIO](https://platformio.org):
 
 ```sh
 pio run                          # all boards
-pio run -e esp32dev -t upload    # or -e d1_mini32, -e d1_mini (ESP8266)
+pio run -e es3c40p -t upload     # or -e esp32dev, -e d1_mini32, -e d1_mini (ESP8266)
 pio device monitor
 ```
 

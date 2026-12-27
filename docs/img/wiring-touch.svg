@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 0 790 824" role="img" aria-label="Verdrahtung: ES3C40P mit PN532 und HX711" font-family="Archivo,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif">
+<rect x="90" width="790" height="824" fill="#ECEEEB"/>
+<path d="M522 436 V326 H250 V236" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M522 436 V326 H250 V236" fill="none" stroke="#3B3FC4" stroke-width="3" stroke-linejoin="round"/>
+<path d="M542 436 V300 H280 V236" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M542 436 V300 H280 V236" fill="none" stroke="#0E7490" stroke-width="3" stroke-linejoin="round"/>
+<path d="M637 436 V372 H690 V256" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M637 436 V372 H690 V256" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linejoin="round"/>
+<path d="M657 436 V392 H725 V256" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M657 436 V392 H725 V256" fill="none" stroke="#8A5A00" stroke-width="3" stroke-linejoin="round"/>
+<path d="M562 436 V350 H190 V236" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M562 436 V350 H190 V236" fill="none" stroke="#211A16" stroke-width="3" stroke-linejoin="round"/>
+<path d="M562 350 H655 V256" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M562 350 H655 V256" fill="none" stroke="#211A16" stroke-width="3" stroke-linejoin="round"/>
+<path d="M582 436 V412 H220 V236" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M582 436 V412 H220 V236" fill="none" stroke="#B3263E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M582 412 H760 V256" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M582 412 H760 V256" fill="none" stroke="#B3263E" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="562" cy="350" r="6.5" fill="#211A16"/>
+<circle cx="582" cy="412" r="6.5" fill="#B3263E"/>
+<path d="M650 82 V158" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M650 82 V158" fill="none" stroke="#B3263E" stroke-width="3" stroke-linejoin="round"/>
+<path d="M680 82 V158" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M680 82 V158" fill="none" stroke="#211A16" stroke-width="3" stroke-linejoin="round"/>
+<path d="M710 82 V158" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M710 82 V158" fill="none" stroke="#565B55" stroke-width="5"/>
+<path d="M710 82 V158" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+<path d="M740 82 V158" fill="none" stroke="#ECEEEB" stroke-width="9"/>
+<path d="M740 82 V158" fill="none" stroke="#2F7D45" stroke-width="3" stroke-linejoin="round"/>
+<rect x="130" y="70" width="210" height="166" rx="8" fill="#FFFFFF"/>
+<text x="235" y="100" font-size="18" fill="#211A16" text-anchor="middle" font-weight="700">PN532</text>
+<text x="235" y="120" font-size="13" fill="#565B55" text-anchor="middle" font-weight="400">NFC-Leser V3, rot</text>
+<rect x="160" y="136" width="150" height="34" rx="6" fill="#DDE0DB"/>
+<text x="235" y="158" font-size="13" fill="#211A16" text-anchor="middle" font-weight="600">Schalter: 1 ON, 2 OFF</text>
+<rect x="186" y="226" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="190" y="216" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">GND</text>
+<rect x="216" y="226" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="220" y="216" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">VCC</text>
+<rect x="246" y="226" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="250" y="216" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">SDA</text>
+<rect x="276" y="226" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="280" y="216" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">SCL</text>
+<rect x="620" y="158" width="220" height="98" rx="8" fill="#FFFFFF"/>
+<text x="790" y="206" font-size="18" fill="#211A16" text-anchor="middle" font-weight="700">HX711</text>
+<text x="790" y="224" font-size="13" fill="#565B55" text-anchor="middle" font-weight="400">Waage</text>
+<rect x="646" y="156" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="650" y="184" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">E+</text>
+<rect x="676" y="156" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="680" y="184" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">E−</text>
+<rect x="706" y="156" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="710" y="184" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">A−</text>
+<rect x="736" y="156" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="740" y="184" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">A+</text>
+<rect x="766" y="156" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="770" y="184" font-size="12" fill="#565B55" text-anchor="middle" font-weight="600">B−</text>
+<rect x="796" y="156" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="800" y="184" font-size="12" fill="#565B55" text-anchor="middle" font-weight="600">B+</text>
+<rect x="651" y="246" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="655" y="238" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">GND</text>
+<rect x="686" y="246" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="690" y="238" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">DT</text>
+<rect x="721" y="246" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="725" y="238" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">SCK</text>
+<rect x="756" y="246" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="760" y="238" font-size="12" fill="#211A16" text-anchor="middle" font-weight="600">VCC</text>
+<rect x="620" y="46" width="220" height="36" rx="6" fill="#D5D8D3"/>
+<text x="730" y="69" font-size="14" fill="#211A16" text-anchor="middle" font-weight="700">Wägezelle 5 kg</text>
+<text x="664" y="134" font-size="11" fill="#565B55" text-anchor="start" font-weight="400" transform="rotate(-90 664 134)">rot</text>
+<text x="694" y="134" font-size="11" fill="#565B55" text-anchor="start" font-weight="400" transform="rotate(-90 694 134)">schw.</text>
+<text x="724" y="134" font-size="11" fill="#565B55" text-anchor="start" font-weight="400" transform="rotate(-90 724 134)">weiß</text>
+<text x="754" y="134" font-size="11" fill="#565B55" text-anchor="start" font-weight="400" transform="rotate(-90 754 134)">grün</text>
+<rect x="150" y="440" width="640" height="330" rx="14" fill="#1F2320"/>
+<circle cx="172" cy="462" r="9" fill="#ECEEEB"/>
+<circle cx="768" cy="462" r="9" fill="#ECEEEB"/>
+<circle cx="172" cy="748" r="9" fill="#ECEEEB"/>
+<circle cx="768" cy="748" r="9" fill="#ECEEEB"/>
+<rect x="508" y="430" width="88" height="30" rx="3" fill="#FFFFFF" stroke="#D5D8D3"/>
+<rect x="623" y="430" width="88" height="30" rx="3" fill="#FFFFFF" stroke="#D5D8D3"/>
+<rect x="408" y="430" width="50" height="30" rx="3" fill="#FFFFFF" stroke="#D5D8D3"/>
+<text x="433" y="480" font-size="11" fill="#A7ADA6" text-anchor="middle" font-weight="400">SPEAKER</text>
+<rect x="518" y="434" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="526" y="470" font-size="12" fill="#F0F2EF" text-anchor="start" font-weight="600" transform="rotate(90 526 470)">IO16 SDA</text>
+<rect x="538" y="434" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="546" y="470" font-size="12" fill="#F0F2EF" text-anchor="start" font-weight="600" transform="rotate(90 546 470)">IO15 SCL</text>
+<rect x="558" y="434" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="566" y="470" font-size="12" fill="#F0F2EF" text-anchor="start" font-weight="600" transform="rotate(90 566 470)">GND</text>
+<rect x="578" y="434" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="586" y="470" font-size="12" fill="#F0F2EF" text-anchor="start" font-weight="600" transform="rotate(90 586 470)">3.3V</text>
+<rect x="633" y="434" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="641" y="470" font-size="12" fill="#F0F2EF" text-anchor="start" font-weight="600" transform="rotate(90 641 470)">IO21</text>
+<rect x="653" y="434" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="661" y="470" font-size="12" fill="#F0F2EF" text-anchor="start" font-weight="600" transform="rotate(90 661 470)">IO14</text>
+<rect x="673" y="434" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="681" y="470" font-size="12" fill="#A7ADA6" text-anchor="start" font-weight="600" transform="rotate(90 681 470)">IO3</text>
+<rect x="693" y="434" width="8" height="12" rx="1.5" fill="#D9B24C"/>
+<text x="701" y="470" font-size="12" fill="#A7ADA6" text-anchor="start" font-weight="600" transform="rotate(90 701 470)">IO2</text>
+<text x="552" y="554" font-size="14" fill="#F0F2EF" text-anchor="middle" font-weight="700">Stecker I2C</text>
+<text x="667" y="554" font-size="14" fill="#F0F2EF" text-anchor="middle" font-weight="700">Stecker IO</text>
+<text x="667" y="571" font-size="12" fill="#A7ADA6" text-anchor="middle" font-weight="400">(ohne Namen)</text>
+<rect x="138" y="580" width="46" height="50" rx="6" fill="#D5D8D3"/>
+<text x="196" y="602" font-size="13" fill="#F0F2EF" text-anchor="start" font-weight="700">USB-C</text>
+<text x="196" y="619" font-size="12" fill="#A7ADA6" text-anchor="start" font-weight="400">Strom und Flashen</text>
+<rect x="166" y="519" width="22" height="22" rx="4" fill="#A7ADA6"/>
+<text x="196" y="534" font-size="12" fill="#F0F2EF" text-anchor="start" font-weight="600">RESET</text>
+<rect x="166" y="659" width="22" height="22" rx="4" fill="#A7ADA6"/>
+<text x="196" y="674" font-size="12" fill="#F0F2EF" text-anchor="start" font-weight="600">BOOT</text>
+<text x="400" y="602" font-size="24" fill="#F0F2EF" text-anchor="middle" font-weight="700">ES3C40P</text>
+<text x="400" y="624" font-size="13" fill="#A7ADA6" text-anchor="middle" font-weight="400">Rückseite, USB-C links</text>
+<rect x="300" y="750" width="50" height="30" rx="3" fill="#FFFFFF" stroke="#D5D8D3"/>
+<text x="325" y="740" font-size="11" fill="#A7ADA6" text-anchor="middle" font-weight="400">BAT</text>
+<rect x="428" y="750" width="88" height="30" rx="3" fill="#FFFFFF" stroke="#D5D8D3"/>
+<text x="472" y="740" font-size="12" fill="#F0F2EF" text-anchor="middle" font-weight="700">UART</text>
+<path d="M548 726 l15 27 h-30 z" fill="#E5A92A"/>
+<text x="548" y="749" font-size="15" fill="#1F2320" text-anchor="middle" font-weight="700">!</text>
+<text x="572" y="736" font-size="13" fill="#F0F2EF" text-anchor="start" font-weight="700">Nicht verwenden: führt 5 V</text>
+<text x="572" y="754" font-size="13" fill="#F0F2EF" text-anchor="start" font-weight="400">gleiche Buchse wie I2C</text>
+<text x="130" y="36" font-size="20" fill="#211A16" text-anchor="start" font-weight="700">PrintDock Station mit Touch-Display</text>
+<rect x="130" y="797" width="22" height="5" rx="2" fill="#B3263E"/>
+<text x="158" y="804" font-size="13" fill="#211A16" text-anchor="start" font-weight="400">3,3 V</text>
+<rect x="216" y="797" width="22" height="5" rx="2" fill="#211A16"/>
+<text x="244" y="804" font-size="13" fill="#211A16" text-anchor="start" font-weight="400">GND</text>
+<rect x="298" y="797" width="22" height="5" rx="2" fill="#3B3FC4"/>
+<text x="326" y="804" font-size="13" fill="#211A16" text-anchor="start" font-weight="400">SDA</text>
+<rect x="378" y="797" width="22" height="5" rx="2" fill="#0E7490"/>
+<text x="406" y="804" font-size="13" fill="#211A16" text-anchor="start" font-weight="400">SCL</text>
+<rect x="458" y="797" width="22" height="5" rx="2" fill="#7C3AED"/>
+<text x="486" y="804" font-size="13" fill="#211A16" text-anchor="start" font-weight="400">DT</text>
+<rect x="530" y="797" width="22" height="5" rx="2" fill="#8A5A00"/>
+<text x="558" y="804" font-size="13" fill="#211A16" text-anchor="start" font-weight="400">SCK</text>
+<circle cx="618" cy="799" r="6" fill="#211A16"/>
+<text x="630" y="804" font-size="13" fill="#211A16" text-anchor="start" font-weight="400">Lötstelle</text>
+</svg>

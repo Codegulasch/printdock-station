@@ -23,6 +23,8 @@ Dieselben Teile liegen auf zwei Platten (256 × 256 mm) in [station-2-plate-1.3m
 
 ## Verdrahtung
 
+![Verdrahtung: ES3C40P mit PN532 und HX711](../../docs/img/wiring-touch.svg)
+
 PN532 auf **I²C** (Schalter 1 ON, 2 OFF). Alles mit 3,3 V.
 
 | Modul | Pin am Modul | ES3C40P |
@@ -33,11 +35,11 @@ PN532 auf **I²C** (Schalter 1 ON, 2 OFF). Alles mit 3,3 V.
 | HX711 | VCC / GND | vom I2C-Stecker abzweigen |
 | Wägezelle | rot / schwarz / weiß / grün | HX711 E+ / E− / A− / A+ |
 
-Den HX711 nie mit 5 V versorgen. Mehr dazu in [docs/wiring.md](../../docs/wiring.md#touch-display-es3c40p-station-2).
+Den HX711 nie mit 5 V versorgen. **Nicht den UART-Stecker nehmen:** Er hat dieselbe Buchse wie I2C, führt aber 5 V. Mehr dazu in [docs/wiring.md](../../docs/wiring.md#anschlüsse).
 
 ## Einkaufsliste
 
-### Vorhandene Hauptteile
+### Hauptteile
 
 | Anzahl | Teil |
 |---|---|
@@ -63,7 +65,7 @@ Den HX711 nie mit 5 V versorgen. Mehr dazu in [docs/wiring.md](../../docs/wiring
 
 ### Kleinteile
 
-- 3 × **Kabel mit 1,25-mm-Stecker (JST 1.25 / MX1.25), 4-polig, offenes Ende** – Zwei für die Stecker IO und I2C am Display, eins Reserve. Etwa 150 mm lang. Der UART-Stecker bleibt frei. Vorher an den Buchsen probieren.
+- 3 × **Kabel mit 1,25-mm-Stecker (JST 1.25 / MX1.25), 4-polig, offenes Ende** – Zwei für die Stecker IO und I2C am Display, eins Reserve. Eines liegt dem Display laut Hersteller schon bei. Etwa 150 mm lang. Der UART-Stecker bleibt frei. Vorher an den Buchsen probieren.
 - 10 × **Dupont-Kabel, Buchse auf Buchse, 200 mm** – Acht werden gebraucht, zwei Reserve. Ein Ende abschneiden und anlöten.
 - **Schrumpfschlauch, 2 bis 3 mm** – Etwa 0,5 m. Isoliert jede Lötstelle.
 - 1 × **Doppelseitiges Schaumklebeband, 1 mm dick** – Kleine Rolle oder Pad, etwa 15 x 15 mm. Hält die HX711-Platine.
@@ -123,7 +125,7 @@ Ein paar Minuten warten. Dann in jeden Einsatz einmal eine Schraube von Hand ein
 
 ### 6. Alle Kabel ins Display stecken
 
-Je ein 4-poliges Kabel in die Stecker IO und I2C auf der Rückseite. UART bleibt frei.  
+Je ein 4-poliges Kabel in die Stecker IO und I2C auf der Rückseite. IO ist die Buchse ohne Namen neben I2C. UART bleibt frei: gleiche Buchse, aber 5 V.  
 Dann den flachen USB-C-Stecker einstecken. Das Band zeigt nach hinten, weg vom Glas.  
 Jetzt geht das leicht, im Gehäuse ist dafür kaum Platz.  
 Das Kabel muss auch Daten übertragen, sonst kannst du später nicht darüber flashen.  

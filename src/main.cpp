@@ -1,5 +1,5 @@
 // PrintDock Station – NFC-Leser, Waage und Display für PrintDock.
-// Protokoll: docs/protocol.md · Verdrahtung: docs/wiring.md
+// Protokoll: docs/protocol.md · Verdrahtung: docs/wiring.md (Touch), docs/wiring-oled.md (OLED)
 #include <Arduino.h>
 #include <ArduinoJson.h>
 #if defined(ESP8266)

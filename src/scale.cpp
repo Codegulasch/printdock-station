@@ -16,7 +16,8 @@ static uint32_t lastSample = 0;
 static float current = 0;
 static bool isStable = false;
 
-static long rawAverage(uint8_t n) {
+/** Mittelwert aus n Messungen; false, wenn die Waage nicht antwortet */
+static bool rawAverage(uint8_t n, long &out) {
   long sum = 0;
   uint8_t got = 0;
   for (uint8_t i = 0; i < n; i++) {
@@ -25,7 +26,8 @@ static long rawAverage(uint8_t n) {
       got++;
     }
   }
-  return got ? sum / got : 0;
+  if (got) out = sum / got;
+  return got > 0;
 }
 
 namespace scale {
@@ -66,14 +68,15 @@ bool stable() { return isStable; }
 
 void tare() {
   if (!present) return;
-  offset = rawAverage(15);
+  if (!rawAverage(15, offset)) return;  // keine Messung: alten Nullpunkt behalten
   prefs.putLong("offset", offset);
   filled = 0;
 }
 
 bool calibrate(float knownGrams) {
   if (!present || knownGrams <= 0) return false;
-  long raw = rawAverage(20);
+  long raw;
+  if (!rawAverage(20, raw)) return false;
   float f = (raw - offset) / knownGrams;
   if (fabsf(f) < 1.0f) return false;  // nichts aufgelegt?
   factor = f;

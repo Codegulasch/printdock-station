@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1
+
+- Fix: Tags mit ungewöhnlich großer Speicherangabe konnten die Station beim Lesen abstürzen lassen.
+- Fix: Antwortet die Waage bei Tara oder Kalibrieren nicht, bleiben die alten Werte erhalten. Vorher wurde ein falscher Nullpunkt gespeichert.
+- Doku: Verdrahtung neu für das Touch-Display ES3C40P, mit Plan und Pinfolge der Stecker. Warnung vor dem UART-Stecker: gleiche Buchse wie I2C, aber 5 V. Die Pläne für ESP32 und D1 Mini mit OLED stehen jetzt in `docs/wiring-oled.md`.
+- Doku: An einer Station im Lager wartet PrintDock erst nach *Einlegen* aufs nächste Fach, nicht schon beim Auflegen.
+
 ## 0.4.0
 
 - Am Gerät geprüft: Das Bild auf dem ES3C40P war spiegelverkehrt und steht jetzt richtig. Die Berührung wird einmal neu eingemessen.
