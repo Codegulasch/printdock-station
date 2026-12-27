@@ -1,6 +1,6 @@
 *English · [Deutsch](README.de.md)*
 
-**[See how PrintDock, Screen and Station work together, with a clickable demo](https://codegulasch.github.io/printdock/)** (German)
+**[See how PrintDock, Screen and Station work together, with a clickable demo](https://codegulasch.github.io/printdock/en.html)**
 
 # PrintDock Station
 
