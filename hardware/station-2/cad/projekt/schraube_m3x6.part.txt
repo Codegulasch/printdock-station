@@ -1,0 +1,14 @@
+partdown 3
+part "Schraube M3 x 6" {
+  bought
+  designation "ISO 7380 M3 x 6, Linsenkopf, Innensechskant 2 mm"
+  material "304 stainless"
+  color "#c3c7cc"
+  sketch kopf_plan on xy { kopf = circle(d: 5.7 mm) }
+  kopf = extrude(kopf_plan, 1.65 mm)
+  sketch schaft_plan on xy { schaft = circle(d: 3 mm) }
+  schaft = extrude(schaft_plan, 6 mm, down: true)
+  sketch sechs_plan on kopf.top { sechs = ngon(6, across: 2 mm) }
+  sechs = cut(sechs_plan, depth: 1 mm)
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

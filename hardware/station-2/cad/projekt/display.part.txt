@@ -1,0 +1,32 @@
+partdown 3
+part "Display ES3C40P" {
+  bought
+  designation "Display ES3C40P, 4 Zoll, ESP32-S3 (schon vorhanden)"
+  color "#1d2530"
+  mass 75 g
+  // Ursprung: Mitte der Platine, Vorderseite
+  sketch platine_plan on xy { outline = rect(112 mm, 61 mm, corner: 3.5 mm) - repeat(circle(d: 3.2 mm), at: grid(center: [0, 0], count: [2, 2], step: [104 mm, 53 mm])) }
+  platine = extrude(platine_plan, 1.6 mm, down: true)
+  // rough: Umriss des Glases aus dem Foto vermessen
+  sketch glas_plan on platine.top { outline = rect(95.6 mm, 61.5 mm, center: [-0.6 mm, 0], corner: 0.5 mm) }
+  glas = extrude(glas_plan, 5 mm)
+  // USB-C, Kartenhalter und Stecksockel auf der Rückseite, Lage aus dem Foto
+  sketch rueck_plan on xy(-1.6 mm) {
+    usb = rect(7.4 mm, 9 mm, center: [53.7 mm, 0.3 mm])
+    chip = rect(9 mm, 9 mm, center: [-36 mm, -1 mm])
+    sd = rect(15 mm, 15 mm, center: [-27 mm, -22 mm])
+  }
+  rueck = extrude(rueck_plan, 3.2 mm, down: true)
+  sketch buchsen_plan on xy(-1.6 mm) {
+    oben = rect(7.5 mm, 5 mm, center: [6.8 mm, 28 mm]) + rect(10.5 mm, 5 mm, center: [-14.3 mm, 28 mm]) + rect(10.5 mm, 5 mm, center: [-34.5 mm, 28 mm])
+    unten = rect(8.5 mm, 5 mm, center: [26 mm, -27.5 mm]) + rect(10.5 mm, 5 mm, center: [-0.2 mm, -27.5 mm])
+  }
+  buchsen = extrude(buchsen_plan, 4.7 mm, down: true)
+  color glas.top "#0a0d12"
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame usb = place(origin: [57.4 mm, 0.3 mm, -3.2 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame s0 = place(origin: [-52 mm, -26.5 mm, -1.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame s1 = place(origin: [52 mm, -26.5 mm, -1.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame s2 = place(origin: [-52 mm, 26.5 mm, -1.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame s3 = place(origin: [52 mm, 26.5 mm, -1.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

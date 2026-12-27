@@ -9,7 +9,7 @@ A small ESP32 with an **NFC reader**, a **scale** and a **display** for [PrintDo
 <sub>The new touch interface (4″, ES3C40P), recorded in the simulator, German interface shown. The small-OLED builds show the same steps as text.</sub>
 
 > [!IMPORTANT]
-> **Public beta.** The firmware works, but the station is still in public beta. The hardware build is still in the works: the printable case and the scale build (platform, load-cell mount) are not finished yet. Until then, build the station on a breadboard or perfboard – wiring in [docs/wiring.md](docs/wiring.md).
+> **Public beta.** The firmware works, but the station is still in public beta. The touch display now has a [printable case with scale build](hardware/station-2/README.md), but it has **not been test-printed yet** (guide in German). The OLED variants have no case yet; build those on a breadboard or perfboard – wiring in [docs/wiring.md](docs/wiring.md).
 >
 > Feedback, bugs and ideas are very welcome:
 > - for the station: https://github.com/Codegulasch/printdock-station/issues
@@ -76,7 +76,7 @@ Parts cost roughly €20–30. Full parts list with prices: [docs/wiring.md](doc
 
 Pin tables, schematic and breadboard plan per board (ESP32 and D1 Mini ESP8266): **[docs/wiring.md](docs/wiring.md)**. All four plans on one page: [docs/wiring.html](docs/wiring.html) (download and open in the browser). The wiring docs are in German; the diagrams and pin tables are self-explanatory.
 
-The case and the scale build (platform, load-cell mount) are still in the works – until then, build it on a breadboard or perfboard.
+**Touch display:** printed parts, parts list and assembly in [hardware/station-2](hardware/station-2/README.md) (German, not test-printed yet). The case for the OLED variants is still in the works.
 
 ## Flash the firmware
 

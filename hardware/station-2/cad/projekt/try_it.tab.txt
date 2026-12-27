@@ -1,0 +1,304 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.156",
+ "physics": 8,
+ "result": "simulated",
+ "place": "workbench",
+ "about": "Die Anzeige folgt dem Gewicht in der Mulde und dem Tag am Leser. Der Tag ist nur nachgestellt.",
+ "design": {
+  "loose": [
+   "spule"
+  ],
+  "hollow": [
+   "mulde"
+  ]
+ },
+ "props": {
+  "schirm": {
+   "on": "display",
+   "at": [
+    "-3.5 mm",
+    "0 mm",
+    "5.4 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "84 mm",
+      "56 mm",
+      "0.3 mm"
+     ],
+     "color": "#f4f6f8",
+     "finish": "glow",
+     "ghost": true
+    }
+   ]
+  },
+  "titel": {
+   "on": "display",
+   "at": [
+    "-3.5 mm",
+    "20 mm",
+    "5.7 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "78 mm",
+      "9 mm",
+      "0.3 mm"
+     ],
+     "color": "#f4f6f8",
+     "finish": "glow",
+     "ghost": true,
+     "ink": "#5a6572",
+     "text": "PrintDock"
+    }
+   ]
+  },
+  "farbe": {
+   "on": "display",
+   "at": [
+    "-34.5 mm",
+    "1 mm",
+    "5.800000000000001 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "13 mm",
+      "17 mm",
+      "0.3 mm"
+     ],
+     "color": "#e9813b",
+     "finish": "glow",
+     "ghost": true
+    }
+   ],
+   "opacity": 0
+  },
+  "gewicht": {
+   "on": "display",
+   "at": [
+    "6.5 mm",
+    "1 mm",
+    "5.7 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "56 mm",
+      "18 mm",
+      "0.3 mm"
+     ],
+     "color": "#f4f6f8",
+     "finish": "glow",
+     "ghost": true,
+     "ink": "#1b2430",
+     "text": "0 g"
+    }
+   ]
+  },
+  "status": {
+   "on": "display",
+   "at": [
+    "-3.5 mm",
+    "-19 mm",
+    "5.7 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "78 mm",
+      "10 mm",
+      "0.3 mm"
+     ],
+     "color": "#e3e8ed",
+     "finish": "glow",
+     "ghost": true,
+     "ink": "#1b2430",
+     "text": "Spule auflegen"
+    }
+   ]
+  },
+  "tag": {
+   "on": "spule",
+   "at": [
+    0,
+    "-62 mm",
+    "-0.3 mm"
+   ],
+   "shapes": [
+    {
+     "cylinder": [
+      "25 mm",
+      "0.3 mm"
+     ],
+     "color": "#f7f7f7",
+     "material": "paper",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "grips": {
+  "spule": {
+   "kind": "claw",
+   "at": [
+    0,
+    "96 mm",
+    "spule.b / 2"
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "sounds": {
+  "beep": [
+   {
+    "wave": "sine",
+    "t": [
+     0,
+     "0.14 s"
+    ],
+    "for": "0.08 s",
+    "frequency": "1.4 kHz",
+    "level": [
+     0.15,
+     0
+    ]
+   }
+  ]
+ },
+ "electronics": {
+  "sensors": {
+   "last": {
+    "weight": "mulde"
+   },
+   "leser": {
+    "track": "tag",
+    "from": [
+     "nfc_leser",
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "loop": {
+   "erkannt": "leser < 30 mm",
+   "rest": "max(last / 1 g - 250, 0)"
+  },
+  "outputs": [
+   {
+    "screen": "titel",
+    "text": "PrintDock"
+   },
+   {
+    "screen": "titel",
+    "when": "erkannt",
+    "text": "S-021  PETG Orange"
+   },
+   {
+    "screen": "gewicht",
+    "text": "{last / 1 g} g"
+   },
+   {
+    "screen": "gewicht",
+    "when": "erkannt",
+    "text": "{rest} g"
+   },
+   {
+    "screen": "status",
+    "text": "Spule auflegen"
+   },
+   {
+    "screen": "status",
+    "when": "erkannt",
+    "text": "Tag gelesen"
+   },
+   {
+    "change": "farbe",
+    "when": "erkannt",
+    "opacity": 1
+   },
+   {
+    "sound": "beep",
+    "when": "erkannt"
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "27 deg",
+   "12 deg"
+  ],
+  "at": [
+   "75 mm",
+   0,
+   "108 mm"
+  ],
+  "span": "570 mm"
+ },
+ "scenes": [
+  {
+   "title": "Spule wiegen",
+   "duration": "9 s",
+   "expect": [
+    "spule on mulde",
+    "design stays upright"
+   ],
+   "inputs": [
+    "195 mm <= spule.d <= 205 mm",
+    "60 mm <= spule.b <= 70 mm",
+    "36 mm <= mulde.kufen <= 44 mm"
+   ],
+   "steps": [
+    {
+     "t": "1 s",
+     "for": "2 s",
+     "carry": "spule",
+     "to": [
+      "230 mm",
+      "-10 mm",
+      "2 mm"
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "lift": "60 mm",
+     "button": "Spule abnehmen"
+    },
+    {
+     "t": "5 s",
+     "for": "2 s",
+     "carry": "spule",
+     "to": [
+      "mulde",
+      0,
+      "58 mm",
+      "135.5 mm"
+     ],
+     "turn": [
+      "90 deg",
+      0,
+      0
+     ],
+     "lift": "60 mm",
+     "button": "Spule auflegen"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "title": "Volle Spule 5 kg",
+ "format": "4.156",
+ "target": 2,
+ "maxDeflection": "1.5 mm",
+ "body": "mulde",
+ "inputs": [
+  "waegezelle.xmax",
+  "mulde.kufen",
+  "mulde.radius"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d1u7nce32166136261;axis=z;parts=01b2t,1,0 2blx4,1,0 84c8k,1,0 8qn12,1,0 abol7,4,0 b7ds5,1,1 df527,1,1 gr36f,1,0 hp33s,4,0 itxqw,2,2 ox5kx,4,0 pgqce,1,0 qqin7,1,0 r02s3,2,0 tzqr4,4,0 v98z4,1,1 xsk22,9,0 zl0g1,11,0 zut9s,2,0;b7ds5:contact=-65.5,65.5,-65.5,65.5 -17.5,62.5,-5.5,59.5 19,50,33.3,50;df527:contact=-65.5,65.5,-40,40.1 -17.5,62.5,18.7,31.3 19,50,19,21.7;itxqw:contact=-65.5,65.5,16.5,31.5,23.5,38.5 -17.5,62.5,21.5,21.5,28.5,28.5 19,50,19,19,30.2,30.2;v98z4:contact=-65.5,65.5,-65.5,65.5 -17.5,62.5,-17.5,62.5 19,50,19,23;v98z4:material=PETG;df527:material=6061-T6;itxqw:material=304 stainless;waegezelle.xmax @ waegezelle.xmax:mm1:40.1 @ waegezelle.xmax=40.1;mulde.kufen @ mulde.kufen:mm1:40 @ mulde.kufen=40;mulde.radius @ mulde.radius:mm1:108 @ mulde.radius=108;df527:layout=1020,0,0,25,15.3,131,80,31;b7ds5:layout=40000,0,0,27,133.3,131,80,31;#=yw6dds",
+  "touches": "0=1;0:v98z4=1;0:df527=1;0:itxqw=0.43;1=1;1:b7ds5=1;2=1;2:b7ds5=1;3=1;3:b7ds5=1;4=1;4:b7ds5=1",
+  "strength": "formed=",
+  "answer": "source=d1u7nce32166136261;axis=z;solid=3439752460;strength=934451253;up=[0,0,1];asked=1757184988;seconds=17",
+  "edges": "1tpqhin=y 18.65~31.35 13.1~32.6 median min0:22.75 max:32.6,x 14.5~40.1 14.5~41.5 middle max0:22.25 min1:32.75|m4_loch hole [0,0,-1] from [17.75,22.75,21.7] to [22.25,27.25,26.2] 0t7z-m3x4-314-27yb-@ggkw|m4_loch hole [0,0,-1] from [32.75,22.75,21.7] to [37.25,27.25,26.2] 0t7z-s0yb-314-xv1i-@wl3r;zrfpny=x -44~-44 -56.57~-40 near max:-40 min:-56.57,y -4~-4 -17.5~62.5 near min:-17.5 min0:59.5,z 43.37~43.37 41.68~50 near min:41.68 max:50|stopp flat [0,-1,0] from [-46.13,59.5,31] to [46.13,59.5,46] 0t7z-lpm3-75-@oznl;1489van=x -44~-44 -56.57~-40 middle max0:-42 min0:-46.13,y 57~57 -17.5~62.5 near min1:59.5 min:-17.5,z 43.37~43.37 41.68~50 near min:41.68 min0:44.35|stopp convex [0,1,0] from [-46.13,59.5,44.35] to [-42,62.5,46] 0t7z-m3x4-110-2ann-@xopt|stopp flat [0,-1,0] from [-46.13,59.5,31] to [46.13,59.5,46] 0t7z-lpm3-75-@oznl;dqk9uu=x 44~44 40~56.57 near min:40 max:56.57,y -4~-4 -17.5~62.5 near min:-17.5 min0:59.5,z 43.37~43.37 41.68~50 near min:41.68 max:50|stopp flat [0,-1,0] from [-46.13,59.5,31] to [46.13,59.5,46] 0t7z-lpm3-75-@oznl;17zuz93=x 44~44 40~56.57 middle min0:42 max0:46.13,y 57~57 -17.5~62.5 near min1:59.5 min:-17.5,z 43.37~43.37 41.68~50 near min:41.68 min0:44.35|stopp convex [0,1,0] from [42,59.5,44.35] to [46.13,62.5,46] 0t7z-s0yb-110-zda0-@ovea|stopp flat [0,-1,0] from [-46.13,59.5,31] to [46.13,59.5,46] 0t7z-lpm3-75-@oznl"
+ },
+ "partBox": [
+  [-65.5,-17.5,19],
+  [65.5,62.5,50]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "duration": "3600000 s",
+ "clamps": [
+  {
+   "name": "Wägezelle",
+   "faces": [
+    "fuss flat [0,0,-1] from [14.5,13.1,21.7] to [41.5,32.6,21.7] 0t7z-lpm3-94-@oji0"
+   ],
+   "between": {
+    "y": ["18.65 mm","31.35 mm"],
+    "x": ["14.5 mm","40.1 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Links vorn",
+   "faces": [
+    "koerper concave [0,1,0] from [-56.57,-17.5,41.68] to [-40,62.5,50] 0t7z-lw2x-111-qz89-peeq-@byfe"
+   ],
+   "spot": ["-44 mm","-4 mm","43.37 mm"],
+   "force": [0,0,"-12.2583125 N"],
+   "supports": false
+  },
+  {
+   "name": "Links hinten",
+   "faces": [
+    "koerper concave [0,1,0] from [-56.57,-17.5,41.68] to [-40,62.5,50] 0t7z-lw2x-111-qz89-peeq-@byfe"
+   ],
+   "spot": ["-44 mm","57 mm","43.37 mm"],
+   "force": [0,0,"-12.2583125 N"],
+   "supports": false
+  },
+  {
+   "name": "Rechts vorn",
+   "faces": [
+    "koerper concave [0,1,0] from [40,-17.5,41.68] to [56.57,62.5,50] 0t7z-pxy3-111-qz89-wsur-@byfe"
+   ],
+   "spot": ["44 mm","-4 mm","43.37 mm"],
+   "force": [0,0,"-12.2583125 N"],
+   "supports": false
+  },
+  {
+   "name": "Rechts hinten",
+   "faces": [
+    "koerper concave [0,1,0] from [40,-17.5,41.68] to [56.57,62.5,50] 0t7z-pxy3-111-qz89-wsur-@byfe"
+   ],
+   "spot": ["44 mm","57 mm","43.37 mm"],
+   "force": [0,0,"-12.2583125 N"],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+partdown 3
+part "NFC-Leser PN532" {
+  bought
+  designation "PN532-Modul V3, rot (schon vorhanden)"
+  color "#b3262e"
+  mass 10 g
+  // Ursprung: Mitte der Platine, glatte Seite. Bauteile zeigen nach +Z.
+  sketch platine_plan on xy { outline = rect(40.42 mm, 42.73 mm, corner: 2 mm) - circle(d: 3.3 mm, center: [12.71 mm, 13.87 mm]) - circle(d: 3.3 mm, center: [-12.71 mm, -13.87 mm]) }
+  platine = extrude(platine_plan, 1.6 mm)
+  sketch antenne_plan on platine.top { outline = rect(38 mm, 40.4 mm, corner: 6 mm) - rect(33 mm, 35.4 mm, corner: 5 mm) }
+  antenne = extrude(antenne_plan, 0.1 mm)
+  sketch teile_plan on platine.top { leiste = rect(2.5 mm, 20.3 mm, center: [-15 mm, 4 mm]) + rect(10.2 mm, 2.5 mm, center: [1 mm, -14.5 mm]) + rect(6.4 mm, 6.4 mm, center: [0, 5 mm]) }
+  teile = extrude(teile_plan, 2.5 mm)
+  sketch stifte_plan on platine.top { stifte = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-15 mm, -4.9 mm], to: [-15 mm, 12.9 mm], count: 8)) }
+  stifte = extrude(stifte_plan, 8.6 mm)
+  // 4er-Stiftleiste für I²C (GND, VCC, SDA, SCL) an der Unterkante, die 8er-Leiste darf bleiben
+  sketch i2c_plan on platine.top { i2c = repeat(rect(0.64 mm, 0.64 mm), at: row(from: [-2.81 mm, -14.5 mm], to: [4.81 mm, -14.5 mm], count: 4)) }
+  i2c_stifte = extrude(i2c_plan, 8.6 mm)
+  color antenne.top "#f2ece8"
+  color teile.top "#22262b"
+  frame sitz = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame s0 = place(origin: [12.71 mm, 13.87 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame s1 = place(origin: [-12.71 mm, -13.87 mm, 1.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

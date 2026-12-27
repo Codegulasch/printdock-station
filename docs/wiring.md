@@ -2,7 +2,7 @@
 
 Gleiche GPIOs für **ESP32-WROOM-32 DevKit** (30/38 Pin) und **D1 Mini ESP32** (Wemos/LOLIN, 2 × 20 Pins). Der klassische **D1 Mini mit ESP8266** geht auch – mit eigener Belegung und dem PN532 im I²C-Modus, siehe [unten](#d1-mini-esp8266). Alle Module laufen mit 3,3 V, nur die WS2812-LED braucht 5 V.
 
-> Gehäuse und Waagen-Aufbau (Teller, Halterung der Wägezelle) sind noch in Arbeit. Bis dahin baust du die Station auf einem Steckbrett oder einer Lochrasterplatine auf – nach den Plänen auf dieser Seite.
+> Für das Touch-Display gibt es ein [Gehäuse zum Drucken](../hardware/station-2/README.md) (noch nicht probegedruckt). Für die Varianten mit OLED ist das Gehäuse noch in Arbeit – bis dahin baust du sie auf einem Steckbrett oder einer Lochrasterplatine auf, nach den Plänen auf dieser Seite.
 
 ## Stückliste
 
@@ -45,7 +45,7 @@ Gleiche GPIOs für **ESP32-WROOM-32 DevKit** (30/38 Pin) und **D1 Mini ESP32** (
 
 ![Vier Seiten des Touch-Displays](img/touch-display.png)
 
-Das 4-Zoll-Modul von LCDWIKI bringt ESP32-S3, Display, Touch und USB-C schon mit. Dazu kommen nur NFC-Leser und Waage, beides mit 3,3 V. **PN532 auf I²C stellen** (Schalter 1 ON, Schalter 2 OFF).
+Das 4-Zoll-Modul von LCDWIKI bringt ESP32-S3, Display, Touch und USB-C schon mit. Dazu kommen nur NFC-Leser und Waage, beides mit 3,3 V. **PN532 auf I²C stellen** (Schalter 1 ON, Schalter 2 OFF). Angeschlossen wird an der 4er-Stiftleiste (GND, VCC, SDA, SCL), nicht an der 8er-Leiste. Gehäuse und Zusammenbau: [hardware/station-2](../hardware/station-2/README.md).
 
 | Modul | Pin am Modul | ES3C40P |
 |---|---|---|
