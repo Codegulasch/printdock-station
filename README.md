@@ -11,7 +11,7 @@ A **4″ touch display** with an **NFC reader** and a **scale** for [PrintDock](
 <sub>The touch interface (ES3C40P), recorded in the simulator, German interface shown. The older small-OLED builds are still supported and show the same steps as text.</sub>
 
 > [!IMPORTANT]
-> **Public beta.** The firmware works, but the station is still in public beta. The touch display now has a [printable case with scale build](hardware/station-2/README.md), but it has **not been test-printed yet** (guide in German). Wiring with diagram: [docs/wiring.md](docs/wiring.md).
+> **Public beta.** The firmware works, but the station is still in public beta. The touch display now has a [printable case with scale build](hardware/station-2/README.md), but so far **only the front has been printed** (guide in German). Wiring with diagram: [docs/wiring.md](docs/wiring.md).
 >
 > Feedback, bugs and ideas are very welcome:
 > - for the station: https://github.com/Codegulasch/printdock-station/issues
@@ -90,7 +90,7 @@ Full parts list: [docs/wiring.md](docs/wiring.md#stückliste) (German).
 > [!WARNING]
 > **Do not use the UART connector.** It takes the same plug as I2C but carries **5 V** where I2C has 3.3 V.
 
-The diagram shows the back of the display, with the plug marked “Nicht verwenden” being the UART connector. Details: **[docs/wiring.md](docs/wiring.md)**. Printed parts, parts list and assembly: [hardware/station-2](hardware/station-2/README.md) (not test-printed yet). Diagrams for ESP32 and D1 Mini with OLED: [docs/wiring-oled.md](docs/wiring-oled.md). These three guides are in German.
+The diagram shows the back of the display, with the plug marked “Nicht verwenden” being the UART connector. Details: **[docs/wiring.md](docs/wiring.md)**. Printed parts, parts list and assembly: [hardware/station-2](hardware/station-2/README.md) (only the front printed so far). Diagrams for ESP32 and D1 Mini with OLED: [docs/wiring-oled.md](docs/wiring-oled.md). These three guides are in German.
 
 ## Flash the firmware
 

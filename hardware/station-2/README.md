@@ -5,7 +5,7 @@
 Tischgehäuse für das 4-Zoll-Touch-Display ES3C40P, mit Mulde für stehende 1-kg-Spulen und NFC-Turm. 131 × 207 mm, Display 27,5° geneigt.
 
 > [!IMPORTANT]
-> **Noch nicht probegedruckt.** Alle Maße stammen aus dem Modell und aus Messungen und Fotos der Bauteile. **Drucke zuerst nur die Front** und setze das Display ein. Links neben dem Glas sind nur etwa 0,7 mm Luft. Ebenfalls offen sind die NFC-Reichweite durch etwa 12 mm und die Maße des flachen USB-C-Kabels. Die Belastbarkeit ist nur gerechnet (5 kg Dauerlast, Faktor 2,4, 0,96 mm Durchbiegung), nicht gemessen. Lass den Aufbau vor dem Gebrauch von jemandem prüfen, der sich damit auskennt.
+> **Bisher ist nur die Front gedruckt.** Alle Maße stammen aus dem Modell und aus Messungen und Fotos der Bauteile. **Setze das Display probeweise in die Front ein,** bevor du die übrigen Teile druckst. Links neben dem Glas sind nur etwa 0,7 mm Luft. Ebenfalls offen sind die NFC-Reichweite durch etwa 12 mm und die Maße des flachen USB-C-Kabels. Die Belastbarkeit ist nur gerechnet (5 kg Dauerlast, Faktor 2,4, 0,96 mm Durchbiegung), nicht gemessen. Lass den Aufbau vor dem Gebrauch von jemandem prüfen, der sich damit auskennt.
 
 ## Druckteile
 

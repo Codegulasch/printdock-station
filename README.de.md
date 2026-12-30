@@ -11,7 +11,7 @@ Ein **4-Zoll-Touch-Display** mit **NFC-Leser** und **Waage** für [PrintDock](ht
 <sub>Die Touch-Oberfläche (ES3C40P), aufgenommen im Simulator. Die älteren Varianten mit kleinem OLED werden weiter unterstützt und zeigen dieselben Schritte als Text.</sub>
 
 > [!IMPORTANT]
-> **Öffentliche Beta.** Die Firmware läuft, die Station ist aber noch in der öffentlichen Beta. Für das Touch-Display gibt es jetzt ein [Gehäuse mit Waagen-Aufbau zum Drucken](hardware/station-2/README.md), es ist aber **noch nicht probegedruckt**. Verdrahtung mit Plan: [docs/wiring.md](docs/wiring.md).
+> **Öffentliche Beta.** Die Firmware läuft, die Station ist aber noch in der öffentlichen Beta. Für das Touch-Display gibt es jetzt ein [Gehäuse mit Waagen-Aufbau zum Drucken](hardware/station-2/README.md), bisher ist aber **nur die Front gedruckt**. Verdrahtung mit Plan: [docs/wiring.md](docs/wiring.md).
 >
 > Rückmeldungen, Fehler und Ideen sind sehr willkommen:
 > - zur Station: https://github.com/Codegulasch/printdock-station/issues
@@ -80,7 +80,7 @@ Komplette Stückliste: [docs/wiring.md](docs/wiring.md#stückliste).
 
 ![Verdrahtung: ES3C40P mit PN532 und HX711](docs/img/wiring-touch.svg)
 
-Pin-Tabelle, Schalterstellung und Hinweise: **[docs/wiring.md](docs/wiring.md)**. Druckteile, Einkaufsliste und Zusammenbau: [hardware/station-2](hardware/station-2/README.md) (noch nicht probegedruckt). Pläne für ESP32 und D1 Mini mit OLED: [docs/wiring-oled.md](docs/wiring-oled.md).
+Pin-Tabelle, Schalterstellung und Hinweise: **[docs/wiring.md](docs/wiring.md)**. Druckteile, Einkaufsliste und Zusammenbau: [hardware/station-2](hardware/station-2/README.md) (bisher nur die Front gedruckt). Pläne für ESP32 und D1 Mini mit OLED: [docs/wiring-oled.md](docs/wiring-oled.md).
 
 ## Firmware flashen
 
