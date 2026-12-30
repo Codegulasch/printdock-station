@@ -19,7 +19,7 @@ part "Frontgehäuse" {
   param loch_x = 104 mm in 100..108 mm "Display: Lochabstand lang"
   param loch_y = 53 mm in 50..56 mm "Display: Lochabstand kurz"
 
-  param werkzeug_d = 10 mm in 6.2..10 mm "Display: Kanal für Lötkolben und Schraubendreher"
+  param loch_breite = 15.4 mm in 14..16 mm "Rückseite: Breite der Werkzeuglöcher"
   param einsatz_m3_d = 4 mm in 3.8..4.4 mm "Einschmelzgewinde M3: Bohrung"
   param einsatz_m2_d = 3.2 mm in 3..3.5 mm "Einschmelzgewinde M2: Bohrung"
 
@@ -27,6 +27,8 @@ part "Frontgehäuse" {
 
   let vorn = -103 mm
   let hinten = -21 mm
+  let bock_x = 40.3 mm
+  let bock_y = hinten - 5.4 mm
   let rahmen = 1.6 mm
   let mitte_s = (hinten - vorn) / cos(neigung) / 2
   let grat = vorn_hoehe + (hinten - vorn) * tan(neigung)
@@ -52,10 +54,15 @@ part "Frontgehäuse" {
   sketch saeulen_plan on xy(3 mm) {
     ecken_innen = (rect(breite, 200 mm, center: [0, vorn + 100 mm], corner: 8 mm) - rect(breite - 2 * wand, 200 mm - 2 * wand, center: [0, vorn + 100 mm], corner: 8 mm - wand)) & rect(breite, 9 mm, center: [0, vorn + 4.5 mm])
     vorne = repeat(circle(d: 8 mm), at: [[-40 mm, vorn + 5.4 mm], [40 mm, vorn + 5.4 mm]])
-    hinten_l = rect(9 mm, 8 mm, center: [-breite / 2 + 5.5 mm, hinten - 5 mm])
-    hinten_r = rect(9 mm, 8 mm, center: [breite / 2 - 5.5 mm, hinten - 5 mm])
   }
   saeulen = extrude(saeulen_plan, 70 mm)
+
+  // why: Die hinteren Böcke stehen am vollen Wandstück zwischen Kabelöffnung und Werkzeugloch. So schneidet nichts sie an und beide sind gleich.
+  // why: Die steile Schräge oben trägt sich beim Drucken selbst
+  sketch bock_plan_l on yz(-bock_x) { outline = polygon([[bock_y - 4 mm, 3 mm], [hinten - 1 mm, 3 mm], [hinten - 1 mm, 47 mm], [bock_y - 4 mm, 18 mm]]) }
+  sketch bock_plan_r on yz(bock_x) { outline = polygon([[bock_y - 4 mm, 3 mm], [hinten - 1 mm, 3 mm], [hinten - 1 mm, 47 mm], [bock_y - 4 mm, 18 mm]]) }
+  bock_l = extrude(bock_plan_l, 8 mm, both: true)
+  bock_r = extrude(bock_plan_r, 8 mm, both: true)
 
   // Schneidet die Säulen bündig mit der Außenform ab
   aussenform = cut(keil_profil, outside: true)
@@ -78,7 +85,7 @@ part "Frontgehäuse" {
   // Sichtfenster, deckt den schwarzen Glasrand ab
   sketch fenster_plan on schraege { outline = rect(fenster_b, fenster_h, center: [0, 0], corner: 2 mm) }
   fenster = cut(fenster_plan, depth: blende)
-  fenster_fase = chamfer(edges(keil.side(outline.edge[1]), fenster.walls), 1.2 mm)
+  fenster_fase = chamfer(edges(keil.side(outline.edge[1]), fenster.walls), 0.7 mm)
 
   frame platine_sitz = place(origin: [platine_x, vorn + mitte_s * cos(neigung) + platine_t * sin(neigung), vorn_hoehe + mitte_s * sin(neigung) - platine_t * cos(neigung)], z: n, x: [1, 0, 0])
   frame platine_rueck = place(origin: [platine_x, vorn + mitte_s * cos(neigung) + platine_t * sin(neigung), vorn_hoehe + mitte_s * sin(neigung) - platine_t * cos(neigung)], z: [0, sin(neigung), -cos(neigung)], x: [1, 0, 0])
@@ -88,10 +95,10 @@ part "Frontgehäuse" {
   sketch display_kern_plan on platine_rueck { kern = repeat(circle(d: einsatz_m2_d), at: grid(center: [0, 0], count: [2, 2], step: [loch_x, loch_y])) }
   display_kern = cut(display_kern_plan, depth: 5 mm)
 
-  // why: Lötkolben, Schraubendreher und Schraubenkopf kommen nur durch diese Kanäle an die zwei oberen Display-Schrauben
-  frame werkzeug_ebene = place(origin: [platine_x, vorn + mitte_s * cos(neigung) + (platine_t + 60 mm) * sin(neigung), vorn_hoehe + mitte_s * sin(neigung) - (platine_t + 60 mm) * cos(neigung)], z: [0, sin(neigung), -cos(neigung)], x: [1, 0, 0])
-  sketch werkzeug_plan on werkzeug_ebene { kanaele = repeat(circle(d: werkzeug_d), at: [[-loch_x / 2, -loch_y / 2], [loch_x / 2, -loch_y / 2]]) }
-  werkzeug_kanal = cut(werkzeug_plan, depth: 58 mm)
+  // why: Lötkolben und Schraubendreher kommen nur schräg durch diese zwei Löcher an die oberen Display-Schrauben. Die Platine sitzt seitlich versetzt, darum sind beide Löcher breiter als das Werkzeug und so trotzdem gleich.
+  // Das rechte Loch ist zugleich der Durchgang für das flache USB-C-Kabel
+  sketch werkzeug_plan on xz(-hinten + wand + 0.6 mm) { loecher = repeat(rect(loch_breite, 23 mm, center: [0, 16.5 mm], corner: 5 mm), at: [[-loch_x / 2, 0], [loch_x / 2, 0]]) }
+  werkzeug_loecher = cut(werkzeug_plan, depth: wand + 1.2 mm)
 
   // why: USB-C geht innen nach hinten, die Seite bleibt zu. Die Tasche schafft Platz für den flachen Winkelstecker des Kabels.
   // rough: Stecker steht etwa 2,1 mm über die Buchse, abgelesen am Tablet-Halter
@@ -99,13 +106,13 @@ part "Frontgehäuse" {
   sketch usb_plan on usb_mitte { outline = rect(18 mm, 44.7 mm, center: [0, 4.7 mm - 22.35 mm]) }
   usb_tasche = cut(usb_plan, depth: 3 mm)
 
-  // Durchgang für die Kabel nach hinten. Der flache Teil rechts ist für das USB-C-Band.
-  sketch kabel_plan on xz(-hinten + wand + 0.6 mm) { outline = rect(90 mm, 13 mm, center: [0, 9.5 mm]) + rect(10 mm, 4 mm, center: [50.2 mm, 5 mm]) }
+  // Durchgang für die Kabel nach hinten, unten offen
+  sketch kabel_plan on xz(-hinten + wand + 0.6 mm) { outline = rect(72 mm, 13 mm, center: [0, 9.5 mm]) }
   kabel = cut(kabel_plan, depth: wand + 1.2 mm)
 
   // Bohrungen für M3-Einschmelzgewinde, von unten eingesetzt
   boden_kern = hole(saeulen.bottom, at: [[-40 mm, -(vorn + 5.4 mm)], [40 mm, -(vorn + 5.4 mm)]], d: einsatz_m3_d, depth: 6.5 mm)
-  boden_kern_h = hole(saeulen.bottom, at: [[-breite / 2 + 5.5 mm, -(hinten - 5.4 mm)], [breite / 2 - 5.5 mm, -(hinten - 5.4 mm)]], d: einsatz_m3_d, depth: 6.5 mm)
+  boden_kern_h = hole(saeulen.bottom, at: [[-bock_x, -bock_y], [bock_x, -bock_y]], d: einsatz_m3_d, depth: 6.5 mm)
 
   frame einsatz_v = axis(boden_kern, at: saeulen.bottom)
   frame einsatz_h = axis(boden_kern_h, at: saeulen.bottom)

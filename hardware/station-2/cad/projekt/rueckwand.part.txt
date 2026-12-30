@@ -8,6 +8,7 @@ part "Rückwand" {
 
   param dicke = 2.4 mm in 2..4 mm "Dicke"
   param rand_luft = 0.3 mm in 0.2..0.6 mm "Zentrierrand: Luft"
+  param falz_luft = 0.2 mm in 0.15..0.4 mm "Falz: Luft rundum"
 
   // rough: Kabel höchstens 10 x 1,2 mm, abgelesen am Kanal des Tablet-Halters
   param usb_breite = 12 mm in 11..16 mm "USB-C-Auslass: Breite"
@@ -15,9 +16,9 @@ part "Rückwand" {
 
   let y0 = 66 mm + teil.tiefe
   let form = formula(r, is: round(rect(teil.breite - 2 * r, teil.sockel_hoehe + 12 mm - r, center: [0, (teil.sockel_hoehe - 12 mm - r) / 2]) + rect(teil.turm_breite - 2 * r, teil.turm_hoehe - r, center: [0, (teil.turm_hoehe - r) / 2], corner: 20 mm), 6 mm) & rect(200 mm, 200 mm, center: [0, 103 mm + r]))
-  sketch umriss on xz(-y0) { outline = form(0 mm) }
+  sketch umriss on xz(-y0) { outline = form(teil.falz_rand + falz_luft) }
   platte = extrude(umriss, dicke, down: true)
-  fase = chamfer(edges(platte.back), 0.8 mm)
+  fase = chamfer(edges(platte.back), 0.5 mm)
 
   // Zentrierrippen, damit die Wand von selbst richtig sitzt
   sketch rippen_plan on platte.front {
@@ -25,14 +26,28 @@ part "Rückwand" {
   }
   rippen = extrude(rippen_plan, 2 mm)
 
+  // why: Zwei Haken greifen hinter die Leisten im Rückteil. Erst unten ansetzen, dann oben zuklappen.
+  sketch haken_plan_r on yz(54 mm) { haken = polygon([[y0 + 0.1 mm, 7.6 mm], [96.4 mm, 7.6 mm], [95.3 mm, 5.6 mm], [93.6 mm, 5.6 mm], [93.6 mm, 10 mm], [y0 + 0.1 mm, 10 mm]]) }
+  sketch haken_plan_l on yz(-54 mm) { haken = polygon([[y0 + 0.1 mm, 7.6 mm], [96.4 mm, 7.6 mm], [95.3 mm, 5.6 mm], [93.6 mm, 5.6 mm], [93.6 mm, 10 mm], [y0 + 0.1 mm, 10 mm]]) }
+  haken_r = extrude(haken_plan_r, 8 mm, both: true)
+  haken_l = extrude(haken_plan_l, 8 mm, both: true)
+
+  // why: Griffmulde am Rand, damit man die bündige Wand wieder herausbekommt
+  sketch griff_plan on xz(-y0 + 5 mm) { outline = rect(2 mm, 14 mm, center: [teil.turm_breite / 2 - teil.falz_rand - falz_luft, 80 mm]) }
+  griff = cut(griff_plan, depth: 10 mm)
+
   // why: Auslass für das ultraflache USB-C-Kabel, unten offen wie beim Tablet-Halter. Das Kabel wird eingelegt, nicht eingefädelt.
   sketch usb_plan on xz(-y0 + 5 mm) { outline = rect(usb_breite, 12 mm, center: [teil.usb_x, 3 mm + usb_hoehe - 6 mm], corner: [0, 0, 2 mm, 2 mm]) }
   usb_auslass = cut(usb_plan, depth: 10 mm)
 
-  // M3 x 8 Senkkopf
-  loecher = hole(platte.back, at: [[0, teil.turm_hoehe - 5.4 mm], [-54 mm, 16 mm], [54 mm, 16 mm]], d: 3.4 mm, countersink_d: 6.4 mm)
+  // why: Unter dem versenkten Schraubenkopf bleibt so genug Wand stehen
+  sketch auge_plan on platte.front { auge = circle(d: 8 mm, center: [0, teil.turm_hoehe - 6.8 mm]) }
+  auge = extrude(auge_plan, 0.8 mm)
+
+  // Eine M3 x 6 Linsenkopf oben, Kopf versenkt
+  loecher = hole(platte.back, at: [[0, teil.turm_hoehe - 6.8 mm]], d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 1.7 mm)
 
   frame nest = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame m3 = axis(loecher, at: platte.back)
+  frame m3 = axis(loecher, at: loecher[0].counterbore_floor)
   frame print_bed = place(platte.back, at: [0, 50 mm])
 }

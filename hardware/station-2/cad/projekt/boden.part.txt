@@ -39,10 +39,10 @@ part "Bodenplatte" {
   sketch hx_plan on platte.top {
     klammer = rect(5 mm, 5 mm, center: [-17.1 mm - 0.9 mm, -10.6 mm - 0.9 mm]) - rect(5 mm, 5 mm, center: [-14.8 mm, -8.1 mm])
     vier = klammer + mirror(klammer, across: y)
-    halter = move(vier + mirror(vier, across: x), by: [21 mm, -37 mm])
+    halter = move(vier + mirror(vier, across: x), by: [21 mm, -45.5 mm])
   }
   hx_halter = extrude(hx_plan, 5 mm)
-  sketch hx_auflage_plan on platte.top { auflage = repeat(rect(3 mm, 18 mm), at: [[21 mm - 9 mm, -37 mm], [21 mm + 9 mm, -37 mm]]) }
+  sketch hx_auflage_plan on platte.top { auflage = repeat(rect(3 mm, 18 mm), at: [[21 mm - 9 mm, -45.5 mm], [21 mm + 9 mm, -45.5 mm]]) }
   hx_auflage = extrude(hx_auflage_plan, 2 mm)
 
   // Brücke für einen Kabelbinder: Zug am USB-C-Kabel soll hier enden und nicht an der Display-Buchse
@@ -51,8 +51,9 @@ part "Bodenplatte" {
   sketch zug_tunnel_plan on yz(30 mm) { tunnel = rect(5 mm, 2.4 mm, center: [50 mm, dicke + 1.2 mm]) }
   zug_tunnel = cut(zug_tunnel_plan, depth: 28 mm, both: true)
 
-  // M3 x 8 Senkkopf in Front und Rückteil
-  gehaeuse_loch = hole(platte.bottom, at: [[-40 mm, 97.6 mm], [40 mm, 97.6 mm], [-breite / 2 + 5.5 mm, 26.4 mm], [breite / 2 - 5.5 mm, 26.4 mm], [-51 mm, -76 mm], [51 mm, -76 mm]], d: 3.4 mm, countersink_d: 6.6 mm)
+  // why: Linsenkopf M3 x 6 wie beim NFC-Leser und an der Rückwand, damit nur eine Sorte M3 nötig ist
+  // M3 x 6 Linsenkopf in Front und Rückteil, Köpfe versenkt
+  gehaeuse_loch = hole(platte.bottom, at: [[-40 mm, 97.6 mm], [40 mm, 97.6 mm], [-40.3 mm, 26.4 mm], [40.3 mm, 26.4 mm], [-51 mm, -76 mm], [51 mm, -76 mm]], d: 3.4 mm, counterbore_d: 6.2 mm, counterbore_depth: 1.6 mm)
 
   // Mulden für vier Gummifüße
   fuss_mulde = hole(platte.bottom, at: [[-48 mm, 82 mm], [48 mm, 82 mm], [-36 mm, -91 mm], [36 mm, -91 mm]], d: fuss_d, depth: 1 mm)
@@ -62,8 +63,8 @@ part "Bodenplatte" {
 
   frame nest = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame zelle_sitz = place(origin: [-40 mm, zelle_y, zelle_z], z: [0, 0, 1], x: [1, 0, 0])
-  frame hx_sitz = place(origin: [21 mm, -37 mm, dicke + 2 mm], z: [0, 0, 1], x: [-1, 0, 0])
-  frame m3 = axis(gehaeuse_loch, at: platte.bottom)
+  frame hx_sitz = place(origin: [21 mm, -45.5 mm, dicke + 2 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame m3 = axis(gehaeuse_loch, at: gehaeuse_loch[0].counterbore_floor)
   frame m5 = axis(zelle_loch, at: zelle_loch[0].counterbore_floor)
   frame fuesse = axis(fuss_mulde, at: fuss_mulde[0].floor)
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])

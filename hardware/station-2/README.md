@@ -9,7 +9,7 @@ Tischgehäuse für das 4-Zoll-Touch-Display ES3C40P, mit Mulde für stehende 1-k
 
 ## Druckteile
 
-PETG (oder PLA/ABS), Schichthöhe 0,2 mm, ohne Stützen. Zusammen etwa 118 g weiß und 217 g petrol.
+PETG (oder PLA/ABS), Schichthöhe 0,2 mm, ohne Stützen. Zusammen etwa 117 g weiß und 215 g petrol.
 
 | Datei | Teil | Farbe | Wände | Füllung |
 |---|---|---|---|---|
@@ -53,10 +53,9 @@ Den HX711 nie mit 5 V versorgen. **Nicht den UART-Stecker nehmen:** Er hat diese
 
 | Anzahl | Teil |
 |---|---|
-| 11 | Einschmelzgewinde M3 × 4 mm, außen 4,6 mm (z. B. ruthex RX-M3Sx4) |
+| 9 | Einschmelzgewinde M3 × 4 mm, außen 4,6 mm (z. B. ruthex RX-M3Sx4) |
 | 4 | Einschmelzgewinde M2 × 4 mm, außen 3,6 mm (z. B. ruthex RX-M2x4) |
-| 9 | Senkschraube M3 × 8 (ISO 10642) |
-| 2 | Schraube M3 × 6, Linsenkopf (ISO 7380) |
+| 9 | Schraube M3 × 6, Linsenkopf (ISO 7380) |
 | 4 | Schraube M2 × 6 (ISO 4762) |
 | 4 | Unterlegscheibe M2 |
 | 2 | Schraube M4 × 12 (ISO 4762) |
@@ -72,13 +71,13 @@ Den HX711 nie mit 5 V versorgen. **Nicht den UART-Stecker nehmen:** Er hat diese
 - 10 × **Kabelbinder, 2,5 mm breit, 100 mm lang** – Einer hält das USB-C-Band an der Brücke, die anderen bündeln Kabel.
 - 10 × **NTAG215-Aufkleber, rund, 25 mm** – Einer je Spule ohne eigenen Tag.
 - 1 × **5-V-Netzteil mit USB** – Mindestens 1 A, mit der Buchse, die zum anderen Ende des Flachkabels passt.
-- **Reserve für Schrauben und Einsätze** – Zu den Stückzahlen je 2 bis 3 mehr nehmen: M3-Einsätze, M2-Einsätze, M3 x 8, M2 x 6, M2-Scheiben. Sie werden meist in Packungen verkauft.
+- **Reserve für Schrauben und Einsätze** – Zu den Stückzahlen je 2 bis 3 mehr nehmen: M3-Einsätze, M2-Einsätze, M3 x 6, M2 x 6, M2-Scheiben. Sie werden meist in Packungen verkauft.
 - **Hinweis zum USB-C-Kabel** – Band höchstens 10 mm breit und 1,2 mm dick. Der Winkelstecker darf neben der Buchse höchstens 3 mm auftragen und 18 mm breit sein. Der andere Stecker muss durch 15 x 11 mm passen. Reine Ladekabel gehen nicht.
 
 ## Werkzeug
 
 - Lötkolben mit Temperaturregelung
-- Einschmelzspitzen M2 und M3, an den ersten 35 mm höchstens 9,5 mm dick
+- Einschmelzspitzen M2 und M3, an den ersten 35 mm höchstens 8 mm dick
 - Lötzinn
 - Innensechskant 1,5 mm als Schraubendreher, Schaft mindestens 50 mm lang
 - Innensechskant 2 mm, 3 mm und 4 mm
@@ -102,7 +101,7 @@ Fäden und Grate entfernen. Die Bohrungen für die Einsätze nicht aufbohren.
 
 ### 2. M3-Einsätze in die Front einschmelzen
 
-Vier Stück von unten in die Säulen.  
+Vier Stück von unten in die Säulen, zwei vorn und zwei hinten.  
 Etwa 240 °C für PETG, an einem Probestück testen.  
 Einsatz mit dem schmalen Ende aufsetzen, langsam und gerade hineinsinken lassen, bis er bündig ist oder knapp darunter liegt.  
 Vorsicht, Einsatz und Spitze sind heiß. Gut lüften.
@@ -110,12 +109,12 @@ Vorsicht, Einsatz und Spitze sind heiß. Gut lüften.
 ### 3. M2-Einsätze fürs Display einschmelzen
 
 Vier Stück von innen in die Auflagen hinter dem Fenster.  
-Die zwei oberen erreichst du durch die runden Öffnungen in der Rückwand der Front.  
+Die zwei oberen erreichst du schräg durch die zwei hohen Löcher in der Rückwand der Front.  
 Nur bis bündig: Darunter liegt die Sichtseite. Etwas kühler arbeiten und nicht drücken.
 
 ### 4. M3-Einsätze ins Rückteil einschmelzen
 
-Zwei von unten, drei von hinten in die Säulen, zwei in die Stützen im Turm.  
+Zwei von unten, einer von hinten oben in die Säule, zwei in die Stützen im Turm.  
 Im Turm nur bis bündig, dahinter ist die Wand dünn.
 
 ### 5. Einsätze abkühlen lassen und prüfen
@@ -135,7 +134,7 @@ Die offenen Enden beschriften: Der Aufdruck an der Buchse zählt, nicht die Farb
 
 Front mit der Schräge nach unten auf ein weiches Tuch legen.  
 Display mit eingesteckten Kabeln einlegen, USB-C-Stecker in die Tasche der Seitenwand.  
-Vier M2 x 6 mit je einer Unterlegscheibe eindrehen. An die zwei oberen kommst du durch die runden Öffnungen in der Rückwand. Scheibe dafür auf die Schraube stecken und mit etwas Klebeband halten.  
+Vier M2 x 6 mit je einer Unterlegscheibe eindrehen. An die zwei oberen kommst du durch die zwei hohen Löcher in der Rückwand. Scheibe dafür auf die Schraube stecken und mit etwas Klebeband halten.  
 Bild im Fenster mittig ausrichten, dann nur leicht anziehen, sonst kann das Glas brechen.
 
 ### 8. NFC-Leser auf I²C stellen und Stifte einlöten
@@ -197,8 +196,8 @@ Danach wieder vom Netzteil trennen.
 ### 17. Rückteil und Front festschrauben
 
 Kabel flach an den Rand legen und mit Kabelbindern bündeln. Sie dürfen Wägezelle und Mulde nicht berühren.  
-Vor dem Aufsetzen das USB-C-Band durch die Öffnung hinten in der Front und durch das Rückteil führen.  
-Nichts einklemmen, dann sechs M3 x 8 Senkkopf von unten eindrehen.
+Vor dem Aufsetzen das USB-C-Band durch das hohe Loch rechts (von vorn gesehen) in der Rückwand der Front und durch das Rückteil führen.  
+Nichts einklemmen, dann sechs M3 x 6 Linsenkopf von unten eindrehen.
 
 ### 18. USB-C-Band nach hinten legen
 
@@ -207,11 +206,13 @@ Das Band rechts am HX711 vorbei flach auf den Boden legen, Bögen weit lassen un
 Etwas Reserve vorn lassen. An der Brücke mit einem Kabelbinder nur leicht festziehen: Der Zug soll dort enden, nicht an der Buchse.  
 Das Band darf die Mulde nicht berühren.
 
-### 19. Rückwand anschrauben
+### 19. Rückwand einsetzen
 
-Das USB-C-Band liegt im Auslass unten, von hinten gesehen links.  
-Die zwei Rippen greifen innen in den Turm.  
-Drei M3 x 8 Senkkopf eindrehen.
+Das USB-C-Band liegt unten, von hinten gesehen links.  
+Die Wand oben etwas nach hinten kippen und unten ansetzen: Die zwei Haken gehen über die Leisten im Rückteil.  
+Dann oben zuklappen, bis sie bündig im Falz sitzt. Nicht drücken, wenn sie klemmt, sondern das Band prüfen.  
+Oben eine M3 x 6 Linsenkopf eindrehen.  
+Zum Öffnen: Schraube lösen und an der Griffmulde herausklappen.
 
 ### 20. Gummifüße aufkleben
 

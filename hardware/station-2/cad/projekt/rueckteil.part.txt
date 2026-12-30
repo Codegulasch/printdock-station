@@ -16,32 +16,46 @@ part "Rückteil mit NFC-Turm" {
   param einsatz_m3_d = 4 mm in 3.8..4.4 mm "Einschmelzgewinde M3: Bohrung"
   param leser_z = 71.5 mm in 65..80 mm "NFC-Leser: Mitte"
 
+  param falz_rand = 1.2 mm in 1.2..1.6 mm "Rückwand: Rand um den Falz"
+  param falz_tiefe = 2.4 mm in 2..3 mm "Rückwand: Tiefe des Falzes"
+
   let vorn = 66 mm
 
   // Umriss: flacher Sockel, aus dem der Turm herauswächst
   let form = formula(r, is: round(rect(breite - 2 * r, sockel_hoehe + 12 mm - r, center: [0, (sockel_hoehe - 12 mm - r) / 2]) + rect(turm_breite - 2 * r, turm_hoehe - r, center: [0, (turm_hoehe - r) / 2], corner: 20 mm), 6 mm) & rect(200 mm, 200 mm, center: [0, 103 mm + r]))
   sketch umriss on xz(-vorn) { outline = form(0 mm) }
-  koerper = extrude(umriss, tiefe, down: true)
+  koerper = extrude(umriss, tiefe + falz_tiefe, down: true)
   vorn_fase = chamfer(edges(koerper.front), 0.8 mm)
 
   // Hohlraum, nach hinten offen
   sketch hohl_plan on xz(-vorn - wand) { outline = form(wand) }
-  hohl = cut(hohl_plan, depth: tiefe)
+  hohl = cut(hohl_plan, depth: tiefe + falz_tiefe)
+
+  // why: Die Rückwand sitzt bündig im Teil und zentriert sich selbst
+  sketch falz_plan on xz(-vorn - tiefe) { outline = form(falz_rand) }
+  falz = cut(falz_plan, depth: falz_tiefe + 0.1 mm)
+
+  // why: Hinter diese zwei Leisten hakt die Rückwand unten ein, ohne Schrauben
+  // Vorn schräg, damit die Leisten beim Drucken nicht frei in der Luft beginnen
+  sketch leiste_plan_l on yz(-54 mm) { leiste = polygon([[95.4 mm, 5.2 mm], [98.6 mm, 5.2 mm], [98.6 mm, 7.4 mm], [96.6 mm, 7.4 mm]]) }
+  sketch leiste_plan_r on yz(54 mm) { leiste = polygon([[95.4 mm, 5.2 mm], [98.6 mm, 5.2 mm], [98.6 mm, 7.4 mm], [96.6 mm, 7.4 mm]]) }
+  leiste_l = extrude(leiste_plan_l, 10 mm, both: true)
+  leiste_r = extrude(leiste_plan_r, 10 mm, both: true)
 
   // Blöcke für die Schrauben aus der Bodenplatte
   sketch block_plan on xz(-vorn - 1 mm) { bloecke = repeat(rect(10 mm, 12 mm, center: [0, 9 mm]), at: [[-52 mm, 0], [52 mm, 0]]) }
   bloecke = extrude(block_plan, 17 mm, down: true)
 
-  // Säulen für die Rückwand
+  // Säule für die Schraube der Rückwand, etwas kürzer, weil die Rückwand dort dicker ist
   sketch saeulen_plan on xz(-vorn - 1 mm) {
-    saeule = circle(d: 8.4 mm, center: [0, turm_hoehe - 5.4 mm]) + circle(d: 8.4 mm, center: [-54 mm, 16 mm]) + circle(d: 8.4 mm, center: [54 mm, 16 mm])
+    saeule = circle(d: 8.4 mm, center: [0, turm_hoehe - 6.8 mm]) + rect(8.4 mm, 5.2 mm, center: [0, turm_hoehe - 4.2 mm])
   }
-  saeulen = extrude(saeulen_plan, tiefe - 1 mm, down: true)
-  deckel_kern = hole(saeulen.back, at: [[0, turm_hoehe - 5.4 mm], [-54 mm, 16 mm], [54 mm, 16 mm]], d: einsatz_m3_d, depth: 6.5 mm)
+  saeulen = extrude(saeulen_plan, tiefe - 1.8 mm, down: true)
+  deckel_kern = hole(saeulen.back, at: [[0, turm_hoehe - 6.8 mm]], d: einsatz_m3_d, depth: 6.5 mm)
 
   // Zwei Stützen für den NFC-Leser, Löcher liegen über Kreuz
   sketch leser_plan on xz(-vorn - wand + 0.4 mm) { stuetzen = repeat(circle(d: 8 mm), at: [[-12.71 mm, leser_z + 13.87 mm], [12.71 mm, leser_z - 13.87 mm]]) }
-  stuetzen = extrude(leser_plan, 3.4 mm, down: true)
+  stuetzen = extrude(leser_plan, 4 mm, down: true)
   leser_kern = hole(stuetzen.back, at: [[12.71 mm, leser_z + 13.87 mm], [-12.71 mm, leser_z - 13.87 mm]], d: einsatz_m3_d, depth: 4.7 mm)
 
   // Kabel von der Mitte in den Turm
@@ -62,6 +76,6 @@ part "Rückteil mit NFC-Turm" {
   frame einsatz_unten = axis(boden_kern, at: koerper.bottom)
   frame einsatz_wand = axis(deckel_kern, at: saeulen.back)
   frame nest = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame leser_sitz = place(origin: [0, vorn + wand + 3 mm, leser_z], z: [0, 1, 0], x: [-1, 0, 0])
+  frame leser_sitz = place(origin: [0, vorn + wand + 3.6 mm, leser_z], z: [0, 1, 0], x: [-1, 0, 0])
   frame print_bed = place(origin: [0, vorn, 0], z: [0, -1, 0], x: [1, 0, 0])
 }

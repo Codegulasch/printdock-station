@@ -5,7 +5,7 @@
  "format": "4.156",
  "tools": [
   "Lötkolben mit Temperaturregelung",
-  "Einschmelzspitzen M2 und M3, an den ersten 35 mm höchstens 9,5 mm dick",
+  "Einschmelzspitzen M2 und M3, an den ersten 35 mm höchstens 8 mm dick",
   "Lötzinn",
   "Innensechskant 1,5 mm als Schraubendreher, Schaft mindestens 50 mm lang",
   "Innensechskant 2 mm, 3 mm und 4 mm",
@@ -75,7 +75,7 @@
   },
   {
    "name": "Reserve für Schrauben und Einsätze",
-   "note": "Zu den Stückzahlen je 2 bis 3 mehr nehmen: M3-Einsätze, M2-Einsätze, M3 x 8, M2 x 6, M2-Scheiben. Sie werden meist in Packungen verkauft."
+   "note": "Zu den Stückzahlen je 2 bis 3 mehr nehmen: M3-Einsätze, M2-Einsätze, M3 x 6, M2 x 6, M2-Scheiben. Sie werden meist in Packungen verkauft."
   },
   {
    "name": "Hinweis zum USB-C-Kabel",
@@ -99,7 +99,7 @@
   },
   {
    "title": "M3-Einsätze in die Front einschmelzen",
-   "note": "Vier Stück von unten in die Säulen.\nEtwa 240 °C für PETG, an einem Probestück testen.\nEinsatz mit dem schmalen Ende aufsetzen, langsam und gerade hineinsinken lassen, bis er bündig ist oder knapp darunter liegt.\nVorsicht, Einsatz und Spitze sind heiß. Gut lüften.",
+   "note": "Vier Stück von unten in die Säulen, zwei vorn und zwei hinten.\nEtwa 240 °C für PETG, an einem Probestück testen.\nEinsatz mit dem schmalen Ende aufsetzen, langsam und gerade hineinsinken lassen, bis er bündig ist oder knapp darunter liegt.\nVorsicht, Einsatz und Spitze sind heiß. Gut lüften.",
    "moves": [
     {
      "on": "front",
@@ -123,7 +123,7 @@
   },
   {
    "title": "M2-Einsätze fürs Display einschmelzen",
-   "note": "Vier Stück von innen in die Auflagen hinter dem Fenster.\nDie zwei oberen erreichst du durch die runden Öffnungen in der Rückwand der Front.\nNur bis bündig: Darunter liegt die Sichtseite. Etwas kühler arbeiten und nicht drücken.",
+   "note": "Vier Stück von innen in die Auflagen hinter dem Fenster.\nDie zwei oberen erreichst du schräg durch die zwei hohen Löcher in der Rückwand der Front.\nNur bis bündig: Darunter liegt die Sichtseite. Etwas kühler arbeiten und nicht drücken.",
    "moves": [
     {
      "add": "einsatz_display",
@@ -140,7 +140,7 @@
   },
   {
    "title": "M3-Einsätze ins Rückteil einschmelzen",
-   "note": "Zwei von unten, drei von hinten in die Säulen, zwei in die Stützen im Turm.\nIm Turm nur bis bündig, dahinter ist die Wand dünn.",
+   "note": "Zwei von unten, einer von hinten oben in die Säule, zwei in die Stützen im Turm.\nIm Turm nur bis bündig, dahinter ist die Wand dünn.",
    "moves": [
     {
      "on": "rueckteil",
@@ -192,7 +192,7 @@
   },
   {
    "title": "Display ins Frontgehäuse schrauben",
-   "note": "Front mit der Schräge nach unten auf ein weiches Tuch legen.\nDisplay mit eingesteckten Kabeln einlegen, USB-C-Stecker in die Tasche der Seitenwand.\nVier M2 x 6 mit je einer Unterlegscheibe eindrehen. An die zwei oberen kommst du durch die runden Öffnungen in der Rückwand. Scheibe dafür auf die Schraube stecken und mit etwas Klebeband halten.\nBild im Fenster mittig ausrichten, dann nur leicht anziehen, sonst kann das Glas brechen.",
+   "note": "Front mit der Schräge nach unten auf ein weiches Tuch legen.\nDisplay mit eingesteckten Kabeln einlegen, USB-C-Stecker in die Tasche der Seitenwand.\nVier M2 x 6 mit je einer Unterlegscheibe eindrehen. An die zwei oberen kommst du durch die zwei hohen Löcher in der Rückwand. Scheibe dafür auf die Schraube stecken und mit etwas Klebeband halten.\nBild im Fenster mittig ausrichten, dann nur leicht anziehen, sonst kann das Glas brechen.",
    "moves": [
     {
      "on": "front",
@@ -400,7 +400,7 @@
      ],
      "via": [
       [
-       "-42 mm",
+       "-31 mm",
        "-22.5 mm",
        "8 mm"
       ],
@@ -508,7 +508,7 @@
   },
   {
    "title": "Rückteil und Front festschrauben",
-   "note": "Kabel flach an den Rand legen und mit Kabelbindern bündeln. Sie dürfen Wägezelle und Mulde nicht berühren.\nVor dem Aufsetzen das USB-C-Band durch die Öffnung hinten in der Front und durch das Rückteil führen.\nNichts einklemmen, dann sechs M3 x 8 Senkkopf von unten eindrehen.",
+   "note": "Kabel flach an den Rand legen und mit Kabelbindern bündeln. Sie dürfen Wägezelle und Mulde nicht berühren.\nVor dem Aufsetzen das USB-C-Band durch das hohe Loch rechts (von vorn gesehen) in der Rückwand der Front und durch das Rückteil führen.\nNichts einklemmen, dann sechs M3 x 6 Linsenkopf von unten eindrehen.",
    "moves": [
     {
      "add": "rueckteil",
@@ -521,7 +521,7 @@
      "from": "+z"
     },
     {
-     "add": "m3x8_boden",
+     "add": "m3x6_boden",
      "on": "boden",
      "from": "-z",
      "by": "screw",
@@ -562,7 +562,7 @@
       [
        "50 mm",
        "-22 mm",
-       "4.6 mm"
+       "7 mm"
       ],
       [
        "44 mm",
@@ -584,16 +584,18 @@
    ]
   },
   {
-   "title": "Rückwand anschrauben",
-   "note": "Das USB-C-Band liegt im Auslass unten, von hinten gesehen links.\nDie zwei Rippen greifen innen in den Turm.\nDrei M3 x 8 Senkkopf eindrehen.",
+   "title": "Rückwand einsetzen",
+   "note": "Das USB-C-Band liegt unten, von hinten gesehen links.\nDie Wand oben etwas nach hinten kippen und unten ansetzen: Die zwei Haken gehen über die Leisten im Rückteil.\nDann oben zuklappen, bis sie bündig im Falz sitzt. Nicht drücken, wenn sie klemmt, sondern das Band prüfen.\nOben eine M3 x 6 Linsenkopf eindrehen.\nZum Öffnen: Schraube lösen und an der Griffmulde herausklappen.",
    "moves": [
     {
      "add": "rueckwand",
      "on": "rueckteil",
-     "from": "+y"
+     "from": "+y",
+     "by": "snap",
+     "with": "hand"
     },
     {
-     "add": "m3x8_wand",
+     "add": "m3x6_wand",
      "on": "rueckwand",
      "from": "+y",
      "by": "screw",
